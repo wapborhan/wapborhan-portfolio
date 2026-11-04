@@ -19,38 +19,44 @@ interface ThemeProviderProps {
   children: ReactNode;
 }
 
-const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
+const defaultContextValue: ThemeContextType = {
+  theme: "light",
+  setTheme: () => {},
+};
+
+const ThemeContext = createContext<ThemeContextType>(defaultContextValue);
 
 export const useTheme = () => {
   const context = useContext(ThemeContext);
-  if (!context) {
-    throw new Error("useTheme must be used within a ThemeProvider");
-  }
-  return context;
+  return context ?? defaultContextValue;
 };
 
 export const ThemeProvider: React.FC<ThemeProviderProps> = ({ children }) => {
   const [theme, setTheme] = useState<Theme>("light");
+  const [mounted, setMounted] = useState(false);
 
-  // On mount, check localStorage and apply saved theme or use default.
+  // On mount, check localStorage and apply saved theme or system preference
   useEffect(() => {
     const storedTheme = localStorage.getItem("theme") as Theme;
-    if (storedTheme) {
+    if (storedTheme === "dark" || storedTheme === "light") {
       setTheme(storedTheme);
     } else if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
       setTheme("dark");
     } else {
       setTheme("light");
     }
+    setMounted(true);
   }, []);
 
-  // When theme changes, save it to localStorage and update the <html> tag
+  // When theme changes, save to localStorage and update <html> attributes
   useEffect(() => {
+    if (!mounted) return;
     localStorage.setItem("theme", theme);
     const root = document.documentElement;
     root.setAttribute("data-theme", theme);
     root.setAttribute("class", theme);
-  }, [theme]);
+    root.style.colorScheme = theme;
+  }, [theme, mounted]);
 
   return (
     <ThemeContext.Provider value={{ theme, setTheme }}>

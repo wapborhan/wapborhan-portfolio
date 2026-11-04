@@ -13,7 +13,7 @@ function ProjectCard({ project }: ProjectCardProps) {
       <Link
         href={project.url}
         key={project.id}
-        className={`overflow-hidden aspect-auto cursor-pointer relative group opacity-100 ${
+        className={`overflow-hidden aspect-auto cursor-pointer relative group opacity-100 hover:bg-muted/50 transition-all duration-300 rounded-sm ${
           project?.underDevelopment && "opacity-50"
         }`}
         style={{ opacity: 1, transform: "none" }}
@@ -29,7 +29,7 @@ function ProjectCard({ project }: ProjectCardProps) {
               </span>
             </span>
           </h3>
-          <p className="text-sm text-black drop-shadow-xl" />
+          <p className="text-sm text-secondary drop-shadow-xl" />
           <p
             className="whitespace-pre-wrap"
             aria-label="A multivendor grocery platform where users can shop daily essentials easily."
@@ -61,7 +61,7 @@ function ProjectCard({ project }: ProjectCardProps) {
               return (
                 <span
                   key={tag}
-                  className="inline-flex text-xs font-medium px-2.5 py-1 bg-secondary rounded-md border"
+                  className="inline-flex text-xs font-medium px-2.5 py-1 bg-muted text-secondary rounded-md border border-border"
                 >
                   {tag}
                 </span>

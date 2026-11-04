@@ -64,7 +64,7 @@ const Skills: FC = () => {
                 {service.languages.map((item, i) => (
                   <span
                     key={i}
-                    className="inline-flex text-xs font-medium px-2.5 py-1 bg-secondary rounded-md border"
+                    className="inline-flex text-xs font-medium px-2.5 py-1 bg-muted text-secondary rounded-md border border-border"
                   >
                     {/* <span className="text-blue-500 mt-1">✔</span> */}
                     {item}

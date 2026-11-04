@@ -73,7 +73,7 @@ function Info({}: Props) {
                         target="_blank"
                         rel="noopener noreferrer"
                         key={index}
-                        className={`li-${index + 1}`}
+                        className={`li-${index + 1} hover:text-primary hover:-translate-y-0.5 transition-all duration-200`}
                       >
                         <div>
                           {/* <div className="name">{item.name}</div> */}
@@ -84,7 +84,7 @@ function Info({}: Props) {
                   })}
                 </div>
                 <a
-                  className="w-full p-0.5 rounded-full bg-border/20 text-text border border-border flex justify-between items-center group hover:text-primary transition-all duration-300"
+                  className="w-full p-0.5 rounded-full bg-muted text-text border border-border flex justify-between items-center group hover:text-primary hover:border-primary/30 transition-all duration-300"
                   href="mailto:borhaninfos@gmail.com"
                 >
                   <p className="text-lg pl-3 font-rajdhani">Contact me</p>

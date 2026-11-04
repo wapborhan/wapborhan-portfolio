@@ -72,7 +72,7 @@ const about = () => {
                 rel="noopener noreferrer"
                 className="mx-1"
               >
-                <SiNextdotjs color="#000" size={25} />
+                <SiNextdotjs className="text-foreground" size={25} />
               </a>{" "}
               <a
                 title="Node.js"
@@ -99,7 +99,7 @@ const about = () => {
                 rel="noopener noreferrer"
                 className="mx-1"
               >
-                <SiExpress color="#888" size={25} />
+                <SiExpress className="text-secondary" size={25} />
               </a>
               . <span>I also got chance to work with </span>
               <a

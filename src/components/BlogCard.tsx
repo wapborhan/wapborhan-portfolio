@@ -16,7 +16,7 @@ type Props = {
 
 const BlogCard = ({ post }: Props) => {
   return (
-    <div className="flex border rounded-lg overflow-hidden shadow-lg">
+    <div className="flex border border-border rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-300">
       {post.coverImage?.url && (
         <div className="basis-1/4">
           <Image
@@ -31,7 +31,7 @@ const BlogCard = ({ post }: Props) => {
 
       <div className="basis-3/4 py-2 px-5">
         <h2 className="text-lg font-bold mb-2">
-          <Link href={`/blog/${post.slug}`} className="hover:text-blue-600">
+          <Link href={`/blog/${post.slug}`} className="hover:text-primary transition-colors duration-200">
             {post.title}
           </Link>
         </h2>

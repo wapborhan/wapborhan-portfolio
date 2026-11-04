@@ -13,7 +13,7 @@
     "@vercel/analytics": "^1.5.0",
     "framer-motion": "^12.23.12",
     "graphql": "^16.11.0",
-    "next": "^16.2.10",
+    "next": "^16.2.11",
     "react": "^19.2.7",
     "react-dom": "^19.2.7",
     "react-icons": "^5.5.0"

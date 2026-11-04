@@ -11,12 +11,12 @@ const Footer = () => {
 
       <BlockSection>
         <div className="text-center max-w-6xl mx-auto py-10">
-          <p className="text-lg py-4 ">
+          <p className="text-lg py-4 text-secondary">
             Got a question or want to chat? <br /> Feel free to reach out to me
             on{" "}
             <Link
               href="https://wa.me/+8801620557840"
-              className="underline inline-flex gap-2 items-center justify-center"
+              className="underline underline-offset-4 decoration-primary/40 hover:decoration-primary inline-flex gap-2 items-center justify-center text-text hover:text-primary transition-colors duration-200"
               target="__BLANK"
             >
               <FaWhatsapp /> WhatsApp
@@ -26,7 +26,7 @@ const Footer = () => {
         </div>
       </BlockSection>
 
-      <footer className="px-4 py-6 border-y border-border text-center">
+      <footer className="px-4 py-6 border-y border-border text-center text-secondary text-sm">
         © {new Date().getFullYear()} Borhan Uddin. All rights reserved.
       </footer>
     </>

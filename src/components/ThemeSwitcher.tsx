@@ -1,13 +1,17 @@
-"use client"; // Ensure this is treated as a client component
+"use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { useTheme } from "../context/ThemeContext";
 import { FaMoon, FaSun } from "react-icons/fa";
 
 const ThemeSwitcher: React.FC = () => {
   const { theme, setTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
 
-  // Toggle between light and dark theme
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
   const toggleTheme = () => {
     setTheme(theme === "light" ? "dark" : "light");
   };
@@ -15,9 +19,16 @@ const ThemeSwitcher: React.FC = () => {
   return (
     <button
       onClick={toggleTheme}
-      className="cursor-pointer p-2 rounded-full  transition duration-300 ease-in-out"
+      className="cursor-pointer p-2 rounded-full hover:bg-muted transition-all duration-300 ease-in-out active:scale-90"
+      aria-label={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
     >
-      {theme === "light" ? <FaMoon size={20} /> : <FaSun size={20} />}
+      {!mounted ? (
+        <span className="inline-block w-[18px] h-[18px]" />
+      ) : theme === "light" ? (
+        <FaMoon size={18} />
+      ) : (
+        <FaSun size={18} />
+      )}
     </button>
   );
 };
