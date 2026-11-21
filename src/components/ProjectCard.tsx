@@ -3,7 +3,7 @@
 import { ProjectType } from "@/types/project";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { FiArrowUpRight } from "react-icons/fi";
+import { ArrowUpRight } from "lucide-react";
 import CardBlockSection from "./block/CardBlockSection";
 import { useLanguage } from "@/context/LanguageContext";
 
@@ -55,7 +55,7 @@ export default function ProjectCard({ project, index = 0 }: ProjectCardProps) {
 
               {/* Interactive animated corner arrow button */}
               <div className="w-8 h-8 rounded-full border border-border/80 bg-muted/60 text-secondary group-hover:bg-primary group-hover:text-background group-hover:border-primary group-hover:scale-105 transition-all duration-300 flex items-center justify-center shrink-0">
-                <FiArrowUpRight
+                <ArrowUpRight
                   size={15}
                   className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                 />

@@ -2,7 +2,8 @@
 
 import { FC, useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { FaWhatsapp, FaXmark, FaPaperPlane } from "react-icons/fa6";
+import { X, Send } from "lucide-react";
+import { WhatsAppIcon } from "@/components/icons/BrandIcons";
 import Image from "next/image";
 import { useLanguage } from "@/context/LanguageContext";
 
@@ -110,7 +111,7 @@ const WhatsAppChatModal: FC<WhatsAppChatModalProps> = ({
               <div>
                 <h4 className="font-semibold text-sm leading-tight text-white flex items-center gap-1.5">
                   {t.whatsAppModal.name}
-                  <FaWhatsapp className="text-[#25D366]" size={14} />
+                  <WhatsAppIcon className="text-[#25D366]" size={14} />
                 </h4>
                 <p className="text-[11px] text-white/80 leading-tight mt-0.5">
                   {t.whatsAppModal.subtext}
@@ -123,7 +124,7 @@ const WhatsAppChatModal: FC<WhatsAppChatModalProps> = ({
               aria-label="Close chat"
               className="w-8 h-8 rounded-full flex items-center justify-center text-white/80 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
             >
-              <FaXmark size={18} />
+              <X size={18} />
             </button>
           </div>
 
@@ -162,7 +163,7 @@ const WhatsAppChatModal: FC<WhatsAppChatModalProps> = ({
                   <span className="group-hover:translate-x-0.5 transition-transform">
                     {q.label}
                   </span>
-                  <FaWhatsapp
+                  <WhatsAppIcon
                     size={14}
                     className="text-[#25D366] opacity-70 group-hover:opacity-100 group-hover:scale-110 transition-all shrink-0 ml-2"
                   />
@@ -188,7 +189,7 @@ const WhatsAppChatModal: FC<WhatsAppChatModalProps> = ({
               aria-label="Send message on WhatsApp"
               className="w-9 h-9 rounded-full bg-[#25D366] text-white flex items-center justify-center shrink-0 hover:bg-[#20ba59] active:scale-95 transition-all shadow-md cursor-pointer"
             >
-              <FaPaperPlane size={13} className="translate-x-[-0.5px]" />
+              <Send size={13} className="translate-x-[-0.5px]" />
             </button>
           </form>
         </motion.div>

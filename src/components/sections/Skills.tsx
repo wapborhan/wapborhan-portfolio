@@ -2,7 +2,7 @@
 
 import { FC } from "react";
 import { motion } from "framer-motion";
-import { FaCode, FaServer, FaDatabase, FaWrench } from "react-icons/fa6";
+import { Code, Server, Database, Wrench } from "lucide-react";
 import BlockSection from "../block/BlockSection";
 import SectionHeader from "../block/SectionHeader";
 import { useLanguage } from "@/context/LanguageContext";
@@ -16,7 +16,7 @@ interface SkillCategory {
 const skillCategories: SkillCategory[] = [
   {
     key: "frontend",
-    icon: FaCode,
+    icon: Code,
     skills: [
       "JavaScript (ES6+)",
       "TypeScript",
@@ -31,7 +31,7 @@ const skillCategories: SkillCategory[] = [
   },
   {
     key: "backend",
-    icon: FaServer,
+    icon: Server,
     skills: [
       "Node.js",
       "Express.js",
@@ -42,12 +42,12 @@ const skillCategories: SkillCategory[] = [
   },
   {
     key: "databases",
-    icon: FaDatabase,
+    icon: Database,
     skills: ["MongoDB", "MongoDB Atlas", "MySQL", "Firebase"],
   },
   {
     key: "devops",
-    icon: FaWrench,
+    icon: Wrench,
     skills: [
       "Git",
       "GitHub",
@@ -102,7 +102,7 @@ const Skills: FC = () => {
                     ease: "easeOut",
                   }}
                   className={`p-6 md:p-8 flex flex-col justify-between group hover:bg-surface/30 transition-all duration-300 relative overflow-hidden ${getBorderClasses(
-                    index,
+                    index
                   )}`}
                 >
                   {/* Subtle top indicator bar on hover */}

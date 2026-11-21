@@ -4,15 +4,10 @@ import { FC } from "react";
 import { motion } from "framer-motion";
 import BlockSection from "../block/BlockSection";
 import SectionHeader from "../block/SectionHeader";
-import {
-  FaComments,
-  FaLayerGroup,
-  FaRocket,
-  FaArrowRight,
-} from "react-icons/fa6";
+import { MessageSquare, Layers, Rocket, ArrowRight } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 
-const stepIcons = [FaComments, FaLayerGroup, FaRocket];
+const stepIcons = [MessageSquare, Layers, Rocket];
 
 const WhatIDo: FC = () => {
   const { t } = useLanguage();
@@ -25,7 +20,7 @@ const WhatIDo: FC = () => {
         <div className="w-full">
           <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-border">
             {t.whatIDo.steps.map((item, index) => {
-              const Icon = stepIcons[index] || FaRocket;
+              const Icon = stepIcons[index] || Rocket;
               const hasArrow = index < 2;
 
               return (
@@ -50,8 +45,8 @@ const WhatIDo: FC = () => {
                       <span className="font-mono text-xs font-semibold px-3 py-1 rounded-full bg-muted border border-border text-primary inline-flex items-center gap-2 tracking-wider">
                         <span>{item.step}</span>
                         {hasArrow ? (
-                          <FaArrowRight
-                            size={10}
+                          <ArrowRight
+                            size={11}
                             className="text-secondary group-hover:text-primary group-hover:translate-x-0.5 transition-all duration-200"
                           />
                         ) : (

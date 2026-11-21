@@ -3,14 +3,14 @@
 import Link from "next/link";
 import { motion } from "framer-motion";
 import {
-  SiExpress,
-  SiMongodb,
-  SiNextdotjs,
-  SiNodedotjs,
-  SiReact,
-  SiTypescript,
-  SiWordpress,
-} from "react-icons/si";
+  TypeScriptIcon,
+  ReactIcon,
+  NextjsIcon,
+  NodejsIcon,
+  MongodbIcon,
+  ExpressIcon,
+  WordpressIcon,
+} from "@/components/icons/BrandIcons";
 import SectionHeader from "../block/SectionHeader";
 import BlockSection from "../block/BlockSection";
 import { useLanguage } from "@/context/LanguageContext";
@@ -19,32 +19,32 @@ const techIcons = [
   {
     title: "TypeScript",
     href: "https://www.typescriptlang.org/",
-    icon: <SiTypescript color="#3178c6" size={24} />,
+    icon: <TypeScriptIcon color="#3178c6" size={24} />,
   },
   {
     title: "React",
     href: "https://react.dev/",
-    icon: <SiReact color="#81ecff" size={24} />,
+    icon: <ReactIcon color="#81ecff" size={24} />,
   },
   {
     title: "Next.js",
     href: "https://nextjs.org/",
-    icon: <SiNextdotjs className="text-foreground" size={24} />,
+    icon: <NextjsIcon className="text-foreground" size={24} />,
   },
   {
     title: "Node.js",
     href: "https://nodejs.org/",
-    icon: <SiNodedotjs color="#41873f" size={24} />,
+    icon: <NodejsIcon color="#41873f" size={24} />,
   },
   {
     title: "MongoDB",
     href: "https://mongodb.com/",
-    icon: <SiMongodb color="#1f6f1d" size={24} />,
+    icon: <MongodbIcon color="#1f6f1d" size={24} />,
   },
   {
     title: "Express.js",
     href: "https://expressjs.com/",
-    icon: <SiExpress className="text-secondary" size={24} />,
+    icon: <ExpressIcon className="text-secondary" size={24} />,
   },
 ];
 
@@ -110,7 +110,7 @@ const About = () => {
                   rel="noopener noreferrer"
                   className="mx-1 inline-block hover:scale-110 transition-transform"
                 >
-                  <SiWordpress color="#21759b" size={24} />
+                  <WordpressIcon color="#21759b" size={24} />
                 </a>
               </motion.span>
               .

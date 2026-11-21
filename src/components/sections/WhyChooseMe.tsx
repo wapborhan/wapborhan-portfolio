@@ -3,30 +3,30 @@
 import { FC } from "react";
 import { motion } from "framer-motion";
 import {
-  FaClock,
-  FaFire,
-  FaHeadset,
-  FaAward,
-  FaShieldHalved,
-  FaCircleCheck,
-  FaHandshakeAngle,
-  FaBolt,
-  FaEnvelopeOpenText,
-} from "react-icons/fa6";
+  Clock,
+  Flame,
+  Headphones,
+  Award,
+  ShieldCheck,
+  CheckCircle2,
+  HeartHandshake,
+  Zap,
+  MailCheck,
+} from "lucide-react";
 import BlockSection from "../block/BlockSection";
 import SectionHeader from "../block/SectionHeader";
 import { useLanguage } from "@/context/LanguageContext";
 
 const featureIcons = [
-  FaClock,
-  FaFire,
-  FaHeadset,
-  FaAward,
-  FaShieldHalved,
-  FaCircleCheck,
-  FaHandshakeAngle,
-  FaBolt,
-  FaEnvelopeOpenText,
+  Clock,
+  Flame,
+  Headphones,
+  Award,
+  ShieldCheck,
+  CheckCircle2,
+  HeartHandshake,
+  Zap,
+  MailCheck,
 ];
 
 const getBorderClasses = (index: number) => {
@@ -61,7 +61,7 @@ const WhyChooseMe: FC = () => {
         <div className="w-full">
           <div className="grid grid-cols-1 md:grid-cols-3">
             {t.whyChooseMe.features.map((item, index) => {
-              const Icon = featureIcons[index] || FaAward;
+              const Icon = featureIcons[index] || Award;
               return (
                 <motion.div
                   key={item.id}

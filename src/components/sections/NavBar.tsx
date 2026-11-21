@@ -22,7 +22,7 @@ function NavBar({}: Props) {
       <div className="w-full md:max-w-6xl mx-auto border-x border-border flex justify-between items-center py-2 px-5 md:px-14">
         <div className="flex gap-6 sm:gap-8 items-center">
           <Link
-            className="relative py-2 text-secondary hover:text-primary focus:text-primary transition-all duration-300 before:opacity-0 focus:before:opacity-0 before:content-[''] before:absolute before:left-1/2 before:transform before:-translate-x-1/2 before:bottom-1 before:w-2 before:h-px before:rounded-lg before:bg-primary/80 text-primary! before:opacity-0! group"
+            className="relative py-2 hover:text-primary focus:text-primary transition-all duration-300 focus:before:opacity-0 before:content-[''] before:absolute before:left-1/2 before:transform before:-translate-x-1/2 before:bottom-1 before:w-2 before:h-px before:rounded-lg before:bg-primary/80 text-primary! before:opacity-0! group"
             href="/"
             title={t.nav.home}
           >

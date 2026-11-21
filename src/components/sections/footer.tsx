@@ -2,16 +2,14 @@
 
 import { FC } from "react";
 import { motion } from "framer-motion";
+import { Mail, ArrowUpRight, MessageCircle } from "lucide-react";
 import {
-  FaEnvelope,
-  FaWhatsapp,
-  FaLinkedinIn,
-  FaGithub,
-  FaXTwitter,
-  FaFacebookF,
-  FaArrowUpRightFromSquare,
-  FaComments,
-} from "react-icons/fa6";
+  WhatsAppIcon,
+  LinkedinIcon,
+  GithubIcon,
+  TwitterIcon,
+  FacebookIcon,
+} from "@/components/icons/BrandIcons";
 import BlockSection from "../block/BlockSection";
 import SectionHeader from "../block/SectionHeader";
 import { useLanguage } from "@/context/LanguageContext";
@@ -32,7 +30,7 @@ const socialLinks: SocialItem[] = [
     name: "Email",
     handle: "borhaninfos@gmail.com",
     link: "mailto:borhaninfos@gmail.com",
-    icon: FaEnvelope,
+    icon: Mail,
     actionKey: "email",
   },
   {
@@ -40,7 +38,7 @@ const socialLinks: SocialItem[] = [
     name: "WhatsApp",
     handle: "+880 1620-557840",
     link: "#whatsapp-chat",
-    icon: FaWhatsapp,
+    icon: WhatsAppIcon,
     actionKey: "whatsapp",
     isWhatsApp: true,
   },
@@ -49,7 +47,7 @@ const socialLinks: SocialItem[] = [
     name: "LinkedIn",
     handle: "linkedin.com/in/wapborhan",
     link: "https://www.linkedin.com/in/wapborhan",
-    icon: FaLinkedinIn,
+    icon: LinkedinIcon,
     actionKey: "linkedin",
   },
   {
@@ -57,7 +55,7 @@ const socialLinks: SocialItem[] = [
     name: "GitHub",
     handle: "github.com/wapborhan",
     link: "https://github.com/wapborhan",
-    icon: FaGithub,
+    icon: GithubIcon,
     actionKey: "github",
   },
   {
@@ -65,7 +63,7 @@ const socialLinks: SocialItem[] = [
     name: "Twitter / X",
     handle: "@wapborhan",
     link: "https://twitter.com/wapborhan",
-    icon: FaXTwitter,
+    icon: TwitterIcon,
     actionKey: "twitter",
   },
   {
@@ -73,7 +71,7 @@ const socialLinks: SocialItem[] = [
     name: "Facebook",
     handle: "borhaninfos",
     link: "https://www.facebook.com/borhaninfos",
-    icon: FaFacebookF,
+    icon: FacebookIcon,
     actionKey: "facebook",
   },
 ];
@@ -188,12 +186,12 @@ const Footer: FC = () => {
                   <div className="mt-5 pt-3 border-t border-border/50 flex items-center justify-between text-xs text-secondary group-hover:text-primary transition-colors">
                     <span className="flex items-center gap-1.5">
                       {item.isWhatsApp && (
-                        <FaComments size={12} className="text-[#25D366]" />
+                        <MessageCircle size={13} className="text-[#25D366]" />
                       )}
                       <span>{actionText}</span>
                     </span>
-                    <FaArrowUpRightFromSquare
-                      size={11}
+                    <ArrowUpRight
+                      size={13}
                       className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200"
                     />
                   </div>

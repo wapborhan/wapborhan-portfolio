@@ -5,6 +5,7 @@ import Link from "next/link";
 import SingleBlockSection from "../block/SingleBlockSection";
 import { useLanguage } from "@/context/LanguageContext";
 import { motion } from "framer-motion";
+import { ArrowUpRight, FileUser } from "lucide-react";
 
 type Props = {};
 
@@ -12,17 +13,17 @@ function Info({}: Props) {
   const { t, language } = useLanguage();
 
   return (
-    <div className="px-4 md:px-0" id="home">
+    <div id="home">
       <SingleBlockSection>
-        <div className="md:flex space-y-4 md:space-y-0 w-full pt-22 md:pt-[5.9rem]">
+        <div className="md:flex space-y-4 md:space-y-0 w-full pt-20 md:pt-[5.9rem] ">
           {/* Avatar and Socials Box */}
           <motion.div
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.5, ease: "easeOut" }}
-            className="w-auto border-y border-border my-10 px-10"
+            className="w-auto border-y border-border md:my-0 my-4 md:px-10 px-4"
           >
-            <div className="w-auto h-[calc(100%+5rem)] border-x border-border -mt-10 -mb-10 py-10 md:w-52! md:-mr-10">
+            <div className="w-auto h-[calc(100%+6rem)] border-x border-border lg:-mt-10 -mt-4 lg:-mb-10 -mb-4 lg:py-10 py-4 md:w-52! md:-mr-10">
               <div className="w-full aspect-square overflow-hidden relative group">
                 <img
                   alt="WB"
@@ -41,31 +42,7 @@ function Info({}: Props) {
                 />
                 <Link href="/cv">
                   <div className="size-10 bg-foreground text-background border border-border/20 hover:text-primary absolute -top-10 -right-10 opacity-0 group/btn group-hover:top-1.5 group-hover:right-1.5 group-hover:opacity-100 transition-all duration-300 rounded-full shadow-2xl cursor-pointer flex justify-center items-center">
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      width={24}
-                      height={24}
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      color="currentColor"
-                      strokeWidth="1.5"
-                      stroke="currentColor"
-                    >
-                      <path
-                        d="M2.99969 17.0002C2.99969 17.9302 2.99969 18.3952 3.10192 18.7767C3.37932 19.8119 4.18796 20.6206 5.22324 20.898C5.60474 21.0002 6.06972 21.0002 6.99969 21.0002L16.9997 21.0002C17.9297 21.0002 18.3947 21.0002 18.7762 20.898C19.8114 20.6206 20.6201 19.8119 20.8975 18.7767C20.9997 18.3952 20.9997 17.9302 20.9997 17.0002"
-                        stroke="currentColor"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth="1.5"
-                      />
-                      <path
-                        d="M16.4998 11.5002C16.4998 11.5002 13.1856 16.0002 11.9997 16.0002C10.8139 16.0002 7.49976 11.5002 7.49976 11.5002M11.9997 15.0002V3.00016"
-                        stroke="currentColor"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth="1.5"
-                      />
-                    </svg>
+                    <FileUser size={18} />
                     <div className="px-1.5 py-0.5 rounded-sm border-border/40 shadow bg-foreground/80 text-xs text-nowrap text-background absolute -bottom-5 right-0 opacity-0 group-hover/btn:opacity-100 transition-all duration-300 delay-150">
                       {t.info.goToCV}
                     </div>
@@ -118,30 +95,7 @@ function Info({}: Props) {
                       type="button"
                       className="p-2 bg-foreground text-background rounded-full cursor-pointer group-hover:text-primary transition-all duration-300"
                     >
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        width={24}
-                        height={24}
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        color="currentColor"
-                        strokeWidth="1.5"
-                        stroke="currentColor"
-                      >
-                        <path
-                          d="M16.5 7.5L6 18"
-                          stroke="currentColor"
-                          strokeLinecap="round"
-                          strokeWidth="1.5"
-                        />
-                        <path
-                          d="M8 6.18791C8 6.18791 16.0479 5.50949 17.2692 6.73079C18.4906 7.95209 17.812 16 17.812 16"
-                          stroke="currentColor"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth="1.5"
-                        />
-                      </svg>
+                      <ArrowUpRight size={18} />
                     </button>
                   </a>
                 </motion.div>
@@ -154,9 +108,9 @@ function Info({}: Props) {
             initial={{ opacity: 0, x: 20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.5, delay: 0.1, ease: "easeOut" }}
-            className="w-auto border-y border-border my-10 px-10 flex-1"
+            className="w-auto border-y border-border md:my-10 my-4 md:px-10 px-4 flex-1 md:mt-0 mt-10"
           >
-            <div className="w-auto h-[calc(100%+5rem)] border-x border-border -mt-10 -mb-10 py-10 ">
+            <div className="w-auto h-[calc(100%+5rem)] border-x border-border lg:-mt-10 -mt-4 lg:-mb-10 -mb-4 lg:py-10 py-4 ">
               <div className="px-2 space-y-2.5">
                 <div>
                   <h1 className="text-[2rem] md:text-[2.6rem] leading-11 font-semibold">

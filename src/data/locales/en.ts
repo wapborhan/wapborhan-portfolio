@@ -197,6 +197,28 @@ export const en = {
     chatOnWhatsApp: "Chat on WhatsApp",
     closeChat: "Close chat",
   },
+  cv: {
+    backToPortfolio: "Back to Portfolio",
+    printSave: "Print / Save PDF",
+    title: "Front-End Developer • Next.js & React Specialist",
+    badgeAvailable: "Available for Hire • Full-time & Freelance",
+    summaryHeading: "Professional Summary",
+    contactMeta: "Contact & Links",
+    skillsHeading: "Technical Proficiencies",
+    frontend: "Frontend Development",
+    backend: "Backend & APIs",
+    databases: "Databases & Cloud",
+    tools: "Tools & Ecosystem",
+    experienceHeading: "Professional Experience",
+    crafelyRole: "Frontend Developer",
+    crafelyCompany: "Crafely • Present",
+    crafelyTech: "React.js • Next.js • Tailwind CSS • AI Workflows",
+    projectsHeading: "Featured Projects",
+    liveDemo: "Live Demo",
+    workflowHeading: "Development Workflow",
+    whyChooseHeading: "Core Strengths & Value",
+    copyright: "Borhan Uddin • Available for freelance & full-time opportunities.",
+  },
 };
 
 export type TranslationSchema = typeof en;

@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { useTheme, ColorPreference } from "../context/ThemeContext";
 import { useLanguage } from "../context/LanguageContext";
-import { FaPalette, FaCheck } from "react-icons/fa6";
+import { Palette, Check } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 export default function ColorPreferenceSwitcher() {
@@ -53,7 +53,7 @@ export default function ColorPreferenceSwitcher() {
         aria-label="Choose color preference"
         title={headerTitle}
       >
-        <FaPalette
+        <Palette
           size={16}
           className="text-secondary group-hover:text-primary transition-colors"
         />
@@ -101,7 +101,7 @@ export default function ColorPreferenceSwitcher() {
                     </div>
 
                     {isSelected && (
-                      <FaCheck size={11} className="text-primary" />
+                      <Check size={13} className="text-primary" />
                     )}
                   </button>
                 );

@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { useLanguage, Language } from "@/context/LanguageContext";
-import { FaGlobe, FaCheck } from "react-icons/fa6";
+import { Globe, Check } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 interface LanguageOption {
@@ -71,7 +71,7 @@ const LanguageSwitcher: React.FC = () => {
         aria-label="Toggle language menu"
         title={headerTitle}
       >
-        <FaGlobe
+        <Globe
           size={16}
           className="text-secondary group-hover:text-primary transition-colors"
         />
@@ -121,7 +121,7 @@ const LanguageSwitcher: React.FC = () => {
                     </div>
 
                     {isSelected && (
-                      <FaCheck size={11} className="text-primary" />
+                      <Check size={13} className="text-primary" />
                     )}
                   </button>
                 );

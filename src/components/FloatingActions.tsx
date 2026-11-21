@@ -1,9 +1,11 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { FaArrowUp, FaWhatsapp } from "react-icons/fa6";
+import { ArrowUp } from "lucide-react";
+import { WhatsAppIcon } from "@/components/icons/BrandIcons";
 import WhatsAppChatModal from "./WhatsAppChatModal";
 import { useLanguage } from "@/context/LanguageContext";
+import { motion, AnimatePresence } from "framer-motion";
 
 export default function FloatingActions() {
   const { t } = useLanguage();
@@ -52,25 +54,31 @@ export default function FloatingActions() {
         className="fixed bottom-6 right-6 z-40 flex items-center gap-3 print:hidden select-none"
         aria-label="Floating quick actions"
       >
-        {/* Back to Top Button */}
-        <div className="relative group">
-          <button
-            onClick={scrollToTop}
-            aria-label={t.floating.backToTop}
-            className={`cursor-pointer w-11 h-11 md:w-12 md:h-12 rounded-full border border-border bg-surface/90 backdrop-blur-md text-foreground shadow-lg flex items-center justify-center transition-all duration-300 hover:border-primary/50 hover:text-primary hover:shadow-xl active:scale-90 ${
-              showBackToTop
-                ? "opacity-100 scale-100 translate-x-0 pointer-events-auto"
-                : "opacity-0 scale-75 translate-x-4 pointer-events-none"
-            }`}
-          >
-            <FaArrowUp size={16} />
-          </button>
+        {/* Back to Top Button (Hidden on main home section, smoothly appears on scroll) */}
+        <AnimatePresence>
+          {showBackToTop && (
+            <motion.div
+              initial={{ opacity: 0, scale: 0.7, x: 16 }}
+              animate={{ opacity: 1, scale: 1, x: 0 }}
+              exit={{ opacity: 0, scale: 0.7, x: 16 }}
+              transition={{ duration: 0.25, ease: "easeOut" }}
+              className="relative group"
+            >
+              <button
+                onClick={scrollToTop}
+                aria-label={t.floating.backToTop}
+                className="cursor-pointer w-11 h-11 md:w-12 md:h-12 rounded-full border border-border bg-surface/90 backdrop-blur-md text-foreground shadow-lg flex items-center justify-center transition-all duration-300 hover:border-primary/50 hover:text-primary hover:shadow-xl active:scale-90"
+              >
+                <ArrowUp size={16} />
+              </button>
 
-          {/* Tooltip */}
-          <span className="hidden md:block pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 px-2.5 py-1 rounded-md bg-foreground text-background text-[11px] font-medium opacity-0 group-hover:opacity-100 transition-opacity duration-200 whitespace-nowrap shadow-md">
-            {t.floating.backToTop}
-          </span>
-        </div>
+              {/* Tooltip (shows only when button is visible and hovered) */}
+              <span className="hidden md:block pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 px-2.5 py-1 rounded-md bg-foreground text-background text-[11px] font-medium opacity-0 group-hover:opacity-100 transition-opacity duration-200 whitespace-nowrap shadow-md">
+                {t.floating.backToTop}
+              </span>
+            </motion.div>
+          )}
+        </AnimatePresence>
 
         {/* WhatsApp Button (Toggles Popup Chat) */}
         <div className="relative group">
@@ -85,7 +93,7 @@ export default function FloatingActions() {
               isChatOpen ? "ring-4 ring-[#25D366]/40 scale-105" : ""
             }`}
           >
-            <FaWhatsapp size={26} />
+            <WhatsAppIcon size={26} />
 
             {/* Online status indicator */}
             <span className="absolute top-0 right-0 flex size-3.5">

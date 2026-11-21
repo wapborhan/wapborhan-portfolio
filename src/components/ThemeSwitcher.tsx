@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { useTheme, ThemeMode } from "../context/ThemeContext";
 import { useLanguage } from "../context/LanguageContext";
-import { FaSun, FaMoon, FaDesktop, FaCheck } from "react-icons/fa6";
+import { Sun, Moon, Monitor, Check } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 interface ThemeOption {
@@ -19,21 +19,21 @@ const themeOptions: ThemeOption[] = [
     id: "light",
     labelEn: "Light",
     labelBn: "লাইট",
-    icon: FaSun,
+    icon: Sun,
     accentColor: "text-amber-500",
   },
   {
     id: "dark",
     labelEn: "Dark",
     labelBn: "ডার্ক",
-    icon: FaMoon,
+    icon: Moon,
     accentColor: "text-indigo-400",
   },
   {
     id: "system",
     labelEn: "System",
     labelBn: "সিস্টেম",
-    icon: FaDesktop,
+    icon: Monitor,
     accentColor: "text-secondary",
   },
 ];
@@ -76,7 +76,7 @@ const ThemeSwitcher: React.FC = () => {
   const getTriggerIcon = () => {
     if (themeMode === "system") {
       return (
-        <FaDesktop
+        <Monitor
           size={16}
           className="text-secondary group-hover:text-primary transition-colors"
         />
@@ -84,14 +84,14 @@ const ThemeSwitcher: React.FC = () => {
     }
     if (theme === "dark") {
       return (
-        <FaMoon
+        <Moon
           size={16}
           className="text-indigo-400 group-hover:text-primary transition-colors"
         />
       );
     }
     return (
-      <FaSun
+      <Sun
         size={16}
         className="text-amber-500 group-hover:text-primary transition-colors"
       />
@@ -155,7 +155,7 @@ const ThemeSwitcher: React.FC = () => {
                     </div>
 
                     {isSelected && (
-                      <FaCheck size={11} className="text-primary" />
+                      <Check size={13} className="text-primary" />
                     )}
                   </button>
                 );
