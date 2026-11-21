@@ -21,9 +21,9 @@ function Info({}: Props) {
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.5, ease: "easeOut" }}
-            className="w-auto border-y border-border md:my-0 my-4 md:px-10 px-4"
+            className="w-auto border-y border-border lg:my-10 my-4 lg:px-10 px-4"
           >
-            <div className="w-auto h-[calc(100%+6rem)] border-x border-border lg:-mt-10 -mt-4 lg:-mb-10 -mb-4 lg:py-10 py-4 md:w-52! md:-mr-10">
+            <div className="w-auto h-[calc(100%+5rem)] border-x border-border lg:-mt-10 -mt-4 lg:-mb-10 -mb-4 lg:py-10 py-4 md:w-60! md:-mr-10">
               <div className="w-full aspect-square overflow-hidden relative group">
                 <img
                   alt="WB"
@@ -108,7 +108,7 @@ function Info({}: Props) {
             initial={{ opacity: 0, x: 20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.5, delay: 0.1, ease: "easeOut" }}
-            className="w-auto border-y border-border md:my-10 my-4 md:px-10 px-4 flex-1 md:mt-0 mt-10"
+            className="w-auto border-y border-border lg:my-10 my-4 lg:px-10 px-4 flex-1 lg:mt-10 mt-10 lg:ms-5 ms-0"
           >
             <div className="w-auto h-[calc(100%+5rem)] border-x border-border lg:-mt-10 -mt-4 lg:-mb-10 -mb-4 lg:py-10 py-4 ">
               <div className="px-2 space-y-2.5">

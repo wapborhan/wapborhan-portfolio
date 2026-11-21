@@ -1,4 +1,8 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+
+export const siteViewport: Viewport = {
+  themeColor: "#1a1a2e",
+};
 
 export const siteMetadata: Metadata = {
   title: "Borhan Uddin",
@@ -31,7 +35,6 @@ export const siteMetadata: Metadata = {
     creator: "@wapborhan",
     site: "@wapborhan",
   },
-  themeColor: "#1a1a2e",
   appleWebApp: {
     capable: true,
     statusBarStyle: "black-translucent",

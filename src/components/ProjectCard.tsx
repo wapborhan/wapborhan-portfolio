@@ -29,10 +29,7 @@ export default function ProjectCard({ project, index = 0 }: ProjectCardProps) {
         }}
         className="h-full"
       >
-        <Link
-          href={project.url}
-          target="_blank"
-          rel="noopener noreferrer"
+        <div
           className={`h-full flex flex-col justify-between p-5 md:p-6 cursor-pointer relative group transition-all duration-300 overflow-hidden ${
             isDev ? "opacity-80 hover:opacity-100" : ""
           }`}
@@ -54,12 +51,17 @@ export default function ProjectCard({ project, index = 0 }: ProjectCardProps) {
               </div>
 
               {/* Interactive animated corner arrow button */}
-              <div className="w-8 h-8 rounded-full border border-border/80 bg-muted/60 text-secondary group-hover:bg-primary group-hover:text-background group-hover:border-primary group-hover:scale-105 transition-all duration-300 flex items-center justify-center shrink-0">
+              <Link
+                href={project.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-8 h-8 rounded-full border border-border/80 bg-muted/60 text-secondary group-hover:bg-primary group-hover:text-background group-hover:border-primary group-hover:scale-105 transition-all duration-300 flex items-center justify-center shrink-0"
+              >
                 <ArrowUpRight
                   size={15}
                   className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                 />
-              </div>
+              </Link>
             </div>
 
             {/* Description */}
@@ -81,7 +83,7 @@ export default function ProjectCard({ project, index = 0 }: ProjectCardProps) {
               ))}
             </div>
           )}
-        </Link>
+        </div>
       </motion.div>
     </CardBlockSection>
   );

@@ -1,13 +1,14 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./global.css";
 import { rajdhani, geistMono } from "@/lib/fonts";
-import { siteMetadata } from "@/lib/metadata";
+import { siteMetadata, siteViewport } from "@/lib/metadata";
 import { ThemeProvider } from "@/context/ThemeContext";
 import { LanguageProvider } from "@/context/LanguageContext";
 import { Analytics } from "@vercel/analytics/next";
 import FloatingActions from "@/components/FloatingActions";
 
 export const metadata: Metadata = siteMetadata;
+export const viewport: Viewport = siteViewport;
 
 export default function RootLayout({
   children,
