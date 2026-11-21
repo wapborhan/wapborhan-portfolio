@@ -86,7 +86,7 @@ function Info({}: Props) {
                 </div>
                 <a
                   className="w-full p-0.5 rounded-full bg-muted text-text border border-border flex justify-between items-center group hover:text-primary hover:border-primary/30 transition-all duration-300"
-                  href="mailto:borhaninfos@gmail.com"
+                  href="https://wa.me/+8801620557840"
                 >
                   <p className="text-lg pl-3 font-rajdhani">Contact me</p>
                   <button className="p-2 bg-foreground text-background rounded-full cursor-pointer  group-hover:text-primary transition-all duration-300">

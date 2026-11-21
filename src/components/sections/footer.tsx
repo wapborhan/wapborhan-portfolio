@@ -1,28 +1,198 @@
+"use client";
+
+import { FC } from "react";
+import { motion } from "framer-motion";
+import {
+  FaEnvelope,
+  FaWhatsapp,
+  FaLinkedinIn,
+  FaGithub,
+  FaXTwitter,
+  FaFacebookF,
+  FaArrowUpRightFromSquare,
+  FaComments,
+} from "react-icons/fa6";
 import BlockSection from "../block/BlockSection";
 import SectionHeader from "../block/SectionHeader";
-import Link from "next/link";
-import { FaWhatsapp } from "react-icons/fa";
 
-const Footer = () => {
+interface SocialItem {
+  id: string;
+  name: string;
+  handle: string;
+  link: string;
+  icon: React.ComponentType<{ size?: number; className?: string }>;
+  actionText: string;
+  isWhatsApp?: boolean;
+}
+
+const socialLinks: SocialItem[] = [
+  {
+    id: "01",
+    name: "Email",
+    handle: "borhaninfos@gmail.com",
+    link: "mailto:borhaninfos@gmail.com",
+    icon: FaEnvelope,
+    actionText: "Send an Email",
+  },
+  {
+    id: "02",
+    name: "WhatsApp",
+    handle: "+880 1620-557840",
+    link: "#whatsapp-chat",
+    icon: FaWhatsapp,
+    actionText: "Open WhatsApp Chat",
+    isWhatsApp: true,
+  },
+  {
+    id: "03",
+    name: "LinkedIn",
+    handle: "linkedin.com/in/wapborhan",
+    link: "https://www.linkedin.com/in/wapborhan",
+    icon: FaLinkedinIn,
+    actionText: "Connect on LinkedIn",
+  },
+  {
+    id: "04",
+    name: "GitHub",
+    handle: "github.com/wapborhan",
+    link: "https://github.com/wapborhan",
+    icon: FaGithub,
+    actionText: "Follow on GitHub",
+  },
+  {
+    id: "05",
+    name: "Twitter / X",
+    handle: "@wapborhan",
+    link: "https://twitter.com/wapborhan",
+    icon: FaXTwitter,
+    actionText: "Follow on X",
+  },
+  {
+    id: "06",
+    name: "Facebook",
+    handle: "borhaninfos",
+    link: "https://www.facebook.com/borhaninfos",
+    icon: FaFacebookF,
+    actionText: "Connect on Facebook",
+  },
+];
+
+const Footer: FC = () => {
+  const handleSocialClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    item: SocialItem
+  ) => {
+    if (item.isWhatsApp) {
+      e.preventDefault();
+      e.stopPropagation();
+      if (typeof window !== "undefined") {
+        window.dispatchEvent(new CustomEvent("open-whatsapp-chat"));
+      }
+    }
+  };
+
   return (
     <>
       <div id="contact"></div>
       <SectionHeader title="Let's Connect" />
 
       <BlockSection>
-        <div className="text-center max-w-6xl mx-auto py-10">
-          <p className="text-lg py-4 text-secondary">
-            Got a question or want to chat? <br /> Feel free to reach out to me
-            on{" "}
-            <Link
-              href="https://wa.me/+8801620557840"
-              className="underline underline-offset-4 decoration-primary/40 hover:decoration-primary inline-flex gap-2 items-center justify-center text-text hover:text-primary transition-colors duration-200"
-              target="__BLANK"
-            >
-              <FaWhatsapp /> WhatsApp
-            </Link>
-            . <br /> I'm always open to meaningful conversations.
-          </p>
+        <div className="w-full">
+          {/* Welcoming Message Header */}
+          <div className="border-b border-border p-6 md:p-8 text-center bg-surface/20">
+            <p className="text-secondary text-sm md:text-base max-w-2xl mx-auto leading-relaxed">
+              Got a question, project proposal, or want to collaborate?
+              <br className="hidden sm:inline" /> Feel free to reach out across
+              any of these channels — I'm always open to meaningful
+              conversations.
+            </p>
+          </div>
+
+          {/* Social / Contact Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-3">
+            {socialLinks.map((item, index) => {
+              const Icon = item.icon;
+              const isLastMobile = index === socialLinks.length - 1;
+              const isRightCol = index % 3 === 2;
+              const isBottomRow = index >= 3;
+
+              return (
+                <motion.a
+                  key={item.id}
+                  href={item.link}
+                  onClick={(e) => handleSocialClick(e, item)}
+                  target={
+                    item.isWhatsApp || item.link.startsWith("mailto:")
+                      ? undefined
+                      : "_blank"
+                  }
+                  rel={item.isWhatsApp ? undefined : "noopener noreferrer"}
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{
+                    delay: (index % 3) * 0.1,
+                    duration: 0.4,
+                    ease: "easeOut",
+                  }}
+                  className={`p-6 md:p-7 flex flex-col justify-between group hover:bg-surface/30 transition-all duration-300 relative overflow-hidden cursor-pointer ${
+                    !isLastMobile ? "border-b " : ""
+                  }${!isRightCol ? "md:border-r " : ""}${
+                    isBottomRow ? "md:border-b-0 " : "md:border-b "
+                  }border-border`}
+                >
+                  {/* Subtle top indicator bar on hover */}
+                  <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-primary/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+
+                  <div>
+                    {/* Badge & Icon header */}
+                    <div className="flex items-center justify-between gap-3 mb-4">
+                      <span className="font-mono text-xs font-semibold px-2.5 py-0.5 rounded-full bg-muted border border-border text-primary inline-flex items-center gap-1.5 tracking-wider">
+                        <span>{item.id}</span>
+                        <span className="text-[10px] text-secondary font-sans uppercase tracking-wider">
+                          Social
+                        </span>
+                      </span>
+
+                      <div
+                        className={`w-9 h-9 rounded-md border border-border/70 bg-muted/50 text-secondary group-hover:border-primary/40 group-hover:bg-primary/10 flex items-center justify-center transition-all duration-300 shrink-0 ${
+                          item.isWhatsApp
+                            ? "group-hover:text-[#25D366]"
+                            : "group-hover:text-primary"
+                        }`}
+                      >
+                        <Icon size={16} />
+                      </div>
+                    </div>
+
+                    {/* Platform Name */}
+                    <h3 className="text-lg md:text-xl font-semibold tracking-tight text-foreground group-hover:text-primary transition-colors mb-1">
+                      {item.name}
+                    </h3>
+
+                    {/* Handle / Address */}
+                    <p className="text-xs md:text-sm text-secondary font-mono truncate">
+                      {item.handle}
+                    </p>
+                  </div>
+
+                  {/* Action Link Row */}
+                  <div className="mt-5 pt-3 border-t border-border/50 flex items-center justify-between text-xs text-secondary group-hover:text-primary transition-colors">
+                    <span className="flex items-center gap-1.5">
+                      {item.isWhatsApp && (
+                        <FaComments size={12} className="text-[#25D366]" />
+                      )}
+                      <span>{item.actionText}</span>
+                    </span>
+                    <FaArrowUpRightFromSquare
+                      size={11}
+                      className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200"
+                    />
+                  </div>
+                </motion.a>
+              );
+            })}
+          </div>
         </div>
       </BlockSection>
 

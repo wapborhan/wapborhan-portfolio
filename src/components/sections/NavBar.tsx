@@ -6,12 +6,8 @@ type Props = {};
 
 function NavBar({}: Props) {
   return (
-    <nav
-      className="w-full border-y px-4 md:px-0 fixed z-20 transition-all duration-300 bg-surface/80 backdrop-blur-md 
-                top-4 border-border
-                "
-    >
-      <div className="w-full md:max-w-5xl mx-auto border-x border-border flex justify-between items-center py-2 px-5 md:px-14">
+    <nav className="w-full border-y px-4 md:px-0 fixed z-20 transition-all duration-300 bg-surface/80 backdrop-blur-md top-4 border-border">
+      <div className="w-full md:max-w-6xl mx-auto border-x border-border flex justify-between items-center py-2 px-5 md:px-14">
         <div className="flex gap-8 items-center">
           <Link
             className="relative py-2 text-secondary hover:text-primary focus:text-primary transition-all duration-300 before:opacity-0 focus:before:opacity-0 before:content-[''] before:absolute before:left-1/2 before:transform before:-translate-x-1/2 before:bottom-1 before:w-2 before:h-px before:rounded-lg before:bg-primary/80 text-primary! before:opacity-0!"

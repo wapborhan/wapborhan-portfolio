@@ -16,7 +16,7 @@ export const iconsData: IconItem[] = [
   {
     name: "Facebook",
     icon: FaFacebookSquare,
-    link: "https://www.facebook.com/borhaninfos"
+    link: "https://www.facebook.com/wapborhan"
   },
   {
     name: "Github",
@@ -27,10 +27,16 @@ export const iconsData: IconItem[] = [
     name: "Linkedin",
     icon: FaLinkedin,
     link: "https://www.linkedin.com/in/wapborhan"
-  }, {
+  },
+  {
     name: "Twitter",
     icon: FaSquareXTwitter,
     link: "https://www.twitter.com/wapborhan"
   },
+  {
+    name: "Mail",
+    icon: FaSquareXTwitter,
+    link: "mailto:borhanhaninfos@gmail.com"
+  }
 
 ];

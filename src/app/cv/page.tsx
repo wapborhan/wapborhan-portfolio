@@ -5,25 +5,13 @@ import ThemeSwitcher from "@/components/ThemeSwitcher";
 import ColorPreferenceSwitcher from "@/components/ColorPreferenceSwitcher";
 import {
   FaArrowLeft,
-  FaDownload,
   FaEnvelope,
   FaGlobe,
   FaMapMarkerAlt,
-  FaPhoneAlt,
   FaPrint,
   FaWhatsapp,
 } from "react-icons/fa";
 import { FaGithub, FaLinkedin, FaXTwitter } from "react-icons/fa6";
-import {
-  SiExpress,
-  SiJavascript,
-  SiMongodb,
-  SiNextdotjs,
-  SiNodedotjs,
-  SiReact,
-  SiTailwindcss,
-  SiTypescript,
-} from "react-icons/si";
 
 export default function CVPage() {
   const handlePrint = () => {

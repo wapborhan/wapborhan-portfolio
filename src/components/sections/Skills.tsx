@@ -3,9 +3,8 @@
 import { FC } from "react";
 import { motion } from "framer-motion";
 import { FaCode, FaServer, FaDatabase, FaWrench } from "react-icons/fa6";
+import BlockSection from "../block/BlockSection";
 import SectionHeader from "../block/SectionHeader";
-import SingleBlockSection from "../block/SingleBlockSection";
-import CardBlockSection from "../block/CardBlockSection";
 
 interface SkillCategory {
   title: string;
@@ -60,51 +59,87 @@ const skillCategories: SkillCategory[] = [
   },
 ];
 
+const getBorderClasses = (index: number) => {
+  switch (index) {
+    case 0:
+      return "border-b md:border-r md:border-b lg:border-r lg:border-b-0 border-border";
+    case 1:
+      return "border-b md:border-b lg:border-r lg:border-b-0 border-border";
+    case 2:
+      return "border-b md:border-r md:border-b-0 lg:border-r lg:border-b-0 border-border";
+    case 3:
+      return "border-border";
+    default:
+      return "";
+  }
+};
+
 const Skills: FC = () => {
   return (
     <>
       <div id="skills"></div>
       <SectionHeader title="Skills & Tech Stack" />
-      <SingleBlockSection>
+      <BlockSection>
         <div className="w-full">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-1 md:gap-2">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4">
             {skillCategories.map((category, index) => {
               const Icon = category.icon;
               return (
-                <CardBlockSection key={category.title}>
-                  <motion.div
-                    initial={{ opacity: 0, y: 24 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.2 }}
-                    transition={{ delay: index * 0.1, duration: 0.4 }}
-                    className="p-4 md:p-5  bg-surface/40 hover:bg-surface/70 hover:border-primary/40 transition-all duration-300 flex flex-col justify-between group"
-                  >
-                    <div className="flex items-center justify-between gap-2 mb-3 pb-2.5 border-b border-border/60">
-                      <h3 className="font-semibold text-foreground text-sm md:text-base tracking-tight group-hover:text-primary transition-colors">
-                        {category.title}
-                      </h3>
-                      <div className="p-1.5 rounded-md bg-muted text-secondary group-hover:text-primary transition-colors shrink-0">
-                        <Icon size={14} />
+                <motion.div
+                  key={category.title}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{
+                    delay: index * 0.12,
+                    duration: 0.45,
+                    ease: "easeOut",
+                  }}
+                  className={`p-6 md:p-8 flex flex-col justify-between group hover:bg-surface/30 transition-all duration-300 relative overflow-hidden ${getBorderClasses(
+                    index
+                  )}`}
+                >
+                  {/* Subtle top indicator bar on hover */}
+                  <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-primary/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+
+                  <div>
+                    {/* Category badge & icon header */}
+                    <div className="flex items-center justify-between gap-3 mb-6">
+                      <span className="font-mono text-xs font-semibold px-3 py-1 rounded-full bg-muted border border-border text-primary inline-flex items-center gap-2 tracking-wider">
+                        <span>{`0${index + 1}`}</span>
+                        <span className="text-[10px] text-secondary font-sans uppercase tracking-wider">
+                          {category.skills.length} Techs
+                        </span>
+                      </span>
+
+                      <div className="w-9 h-9 rounded-md border border-border/70 bg-muted/50 text-secondary group-hover:text-primary group-hover:border-primary/40 group-hover:bg-primary/10 flex items-center justify-center transition-all duration-300 shrink-0">
+                        <Icon size={16} />
                       </div>
                     </div>
 
+                    {/* Category Title */}
+                    <h3 className="text-xl md:text-2xl font-semibold tracking-tight text-foreground group-hover:text-primary transition-colors mb-4">
+                      {category.title}
+                    </h3>
+
+                    {/* Skills badges */}
                     <div className="flex flex-wrap gap-1.5 pt-1">
                       {category.skills.map((skill) => (
                         <span
                           key={skill}
-                          className="inline-flex text-xs font-medium px-2.5 py-1 bg-muted text-secondary hover:text-foreground hover:border-primary/40 rounded-md border border-border transition-all duration-200"
+                          className="inline-flex text-xs font-medium px-2.5 py-1 bg-muted/70 text-secondary hover:text-foreground hover:border-primary/40 hover:bg-primary/5 rounded-md border border-border transition-all duration-200"
                         >
                           {skill}
                         </span>
                       ))}
                     </div>
-                  </motion.div>
-                </CardBlockSection>
+                  </div>
+                </motion.div>
               );
             })}
           </div>
         </div>
-      </SingleBlockSection>
+      </BlockSection>
     </>
   );
 };
