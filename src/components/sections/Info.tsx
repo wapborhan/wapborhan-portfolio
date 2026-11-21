@@ -1,14 +1,15 @@
 import { iconsData } from "@/data/iconsData";
 import Link from "next/link";
+import SingleBlockSection from "../block/SingleBlockSection";
 
 type Props = {};
 
 function Info({}: Props) {
   return (
     <div className="px-4 md:px-0" id="home">
-      <div className="w-full md:max-w-5xl mx-auto border-x border-border py-2 md:py-[1.1rem] px-2 md:px-4 pt-22 md:pt-[5.9rem]">
+      <SingleBlockSection>
         <div
-          className="md:flex space-y-4"
+          className="md:flex space-y-4 w-full pt-22 md:pt-[5.9rem]"
           style={{ opacity: 1, transform: "none" }}
         >
           <div className="w-auto border-y border-border my-10 px-10">
@@ -123,7 +124,7 @@ function Info({}: Props) {
             <div className="w-auto h-[calc(100%+5rem)] border-x border-border -mt-10 -mb-10 py-10 ">
               <div className="px-2 space-y-2.5">
                 <div>
-                  <h1 className="text-[2rem] md:text-[2.6rem] leading-11 font-sans font-semibold">
+                  <h1 className="text-[2rem] md:text-[2.6rem] leading-11  font-semibold">
                     Hello👋 <br />
                     <div className="flex gap-2 select-none cursor-text">
                       I'm{" "}
@@ -152,7 +153,7 @@ function Info({}: Props) {
             </div>
           </div>
         </div>
-      </div>
+      </SingleBlockSection>
     </div>
   );
 }

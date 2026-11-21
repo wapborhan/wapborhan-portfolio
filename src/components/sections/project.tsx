@@ -1,8 +1,8 @@
-import BlockSection from "@/components/BlockSection";
 import ProjectCard from "@/components/ProjectCard";
-import SectionHeader from "@/components/SectionHeader";
 import { ProjectType } from "@/types/project";
 import { promises as fs } from "fs";
+import SectionHeader from "../block/SectionHeader";
+import SingleBlockSection from "../block/SingleBlockSection";
 
 const Project = async () => {
   const file = await fs.readFile(
@@ -11,23 +11,17 @@ const Project = async () => {
   );
   const projects: ProjectType[] = JSON.parse(file);
 
-  // if (!res.ok) {
-  //   throw new Error("Failed to fetch projects");
-  // }
-
-  // const projects: ProjectType[] = await res.json();
-
   return (
     <>
       <div id="projects"></div>
       <SectionHeader title="Projects I Contribute" />
-      <BlockSection>
-        <div className="w-full grid md:grid-cols-2 grid-cols-1  gap-0">
-          {projects.map((project) => (
-            <ProjectCard key={project.id} project={project} />
+      <SingleBlockSection>
+        <div className="w-full grid md:grid-cols-2 grid-cols-1 gap-0">
+          {projects.map((project, index) => (
+            <ProjectCard key={project.id} project={project} index={index} />
           ))}
         </div>
-      </BlockSection>
+      </SingleBlockSection>
     </>
   );
 };

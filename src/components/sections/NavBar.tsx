@@ -1,4 +1,5 @@
 import ThemeSwitcher from "@/components/ThemeSwitcher";
+import ColorPreferenceSwitcher from "@/components/ColorPreferenceSwitcher";
 import Link from "next/link";
 
 type Props = {};
@@ -165,7 +166,8 @@ function NavBar({}: Props) {
             </span>
           </Link>
         </div>
-        <div className="flex items-center justify-end">
+        <div className="flex items-center justify-end gap-1 sm:gap-2">
+          <ColorPreferenceSwitcher />
           <ThemeSwitcher />
         </div>
       </div>

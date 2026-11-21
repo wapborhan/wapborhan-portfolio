@@ -1,5 +1,5 @@
-import BlockSection from "@/components/BlockSection";
-import SectionHeader from "@/components/SectionHeader";
+import BlockSection from "../block/BlockSection";
+import SectionHeader from "../block/SectionHeader";
 import Link from "next/link";
 import { FaWhatsapp } from "react-icons/fa";
 

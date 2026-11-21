@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import ThemeSwitcher from "@/components/ThemeSwitcher";
+import ColorPreferenceSwitcher from "@/components/ColorPreferenceSwitcher";
 import {
   FaArrowLeft,
   FaDownload,
@@ -42,7 +43,7 @@ export default function CVPage() {
           <FaArrowLeft size={13} />
           <span>Back to Portfolio</span>
         </Link>
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 sm:gap-3">
           <button
             onClick={handlePrint}
             className="cursor-pointer inline-flex items-center gap-2 text-xs md:text-sm font-medium px-3.5 py-1.5 rounded-full border border-border bg-muted hover:bg-surface hover:border-primary/40 hover:text-primary transition-all duration-200 active:scale-95 shadow-xs"
@@ -50,6 +51,7 @@ export default function CVPage() {
             <FaPrint size={13} />
             <span>Print / Save PDF</span>
           </button>
+          <ColorPreferenceSwitcher />
           <ThemeSwitcher />
         </div>
       </div>
@@ -61,17 +63,18 @@ export default function CVPage() {
           <div className="border-x border-border -mt-6 -mb-6 md:-mt-10 md:-mb-10 py-8 md:py-12 px-6 md:px-10 bg-surface/40">
             <div className="flex flex-col md:flex-row md:items-start justify-between gap-6">
               <div>
-                <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-foreground font-sans">
+                <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-foreground ">
                   Borhan Uddin
                 </h1>
                 <p className="text-primary font-medium text-lg mt-1 tracking-tight">
                   Front-End Developer &bull; Next.js & React Specialist
                 </p>
                 <p className="text-secondary text-sm mt-3 max-w-2xl leading-relaxed">
-                  Passionate Front-End & Full Stack Developer with hands-on experience
-                  building modern, accessible, and high-performance web applications.
-                  Specialized in component architecture, responsive systems, AI tool integrations,
-                  and scalable user interfaces.
+                  Passionate Front-End & Full Stack Developer with hands-on
+                  experience building modern, accessible, and high-performance
+                  web applications. Specialized in component architecture,
+                  responsive systems, AI tool integrations, and scalable user
+                  interfaces.
                 </p>
               </div>
 
@@ -148,7 +151,9 @@ export default function CVPage() {
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
               <div className="space-y-1.5">
-                <p className="font-medium text-foreground">Frontend Development</p>
+                <p className="font-medium text-foreground">
+                  Frontend Development
+                </p>
                 <div className="flex flex-wrap gap-1.5">
                   {[
                     "React.js",
@@ -194,14 +199,16 @@ export default function CVPage() {
               <div className="space-y-1.5">
                 <p className="font-medium text-foreground">Databases & Cloud</p>
                 <div className="flex flex-wrap gap-1.5">
-                  {["MongoDB", "MongoDB Atlas", "MySQL", "Firebase"].map((s) => (
-                    <span
-                      key={s}
-                      className="text-xs px-2.5 py-0.5 rounded-md bg-muted text-secondary border border-border"
-                    >
-                      {s}
-                    </span>
-                  ))}
+                  {["MongoDB", "MongoDB Atlas", "MySQL", "Firebase"].map(
+                    (s) => (
+                      <span
+                        key={s}
+                        className="text-xs px-2.5 py-0.5 rounded-md bg-muted text-secondary border border-border"
+                      >
+                        {s}
+                      </span>
+                    ),
+                  )}
                 </div>
               </div>
 
@@ -248,24 +255,27 @@ export default function CVPage() {
                   </span>
                 </div>
                 <p className="text-xs text-primary font-medium mt-0.5">
-                  React.js &bull; Next.js &bull; Tailwind CSS &bull; AI Workflows
+                  React.js &bull; Next.js &bull; Tailwind CSS &bull; AI
+                  Workflows
                 </p>
                 <ul className="mt-3 space-y-2 text-xs md:text-sm text-secondary list-disc pl-4 leading-relaxed">
                   <li>
                     Architected and developed a full-featured WooCommerce-based
-                    Multivendor POS system with a streamlined, responsive user interface.
+                    Multivendor POS system with a streamlined, responsive user
+                    interface.
                   </li>
                   <li>
-                    Built an intelligent AI Form Builder automating dynamic form generation,
-                    reducing manual setup time for clients.
+                    Built an intelligent AI Form Builder automating dynamic form
+                    generation, reducing manual setup time for clients.
                   </li>
                   <li>
-                    Contributed core UI and generation pipelines to an AI-powered Presentation
-                    Maker for automated slide decks.
+                    Contributed core UI and generation pipelines to an
+                    AI-powered Presentation Maker for automated slide decks.
                   </li>
                   <li>
-                    Engineered reusable AI prompt utilities and UI toolkits improving internal
-                    team productivity and developer workflows.
+                    Engineered reusable AI prompt utilities and UI toolkits
+                    improving internal team productivity and developer
+                    workflows.
                   </li>
                 </ul>
               </div>
@@ -297,8 +307,9 @@ export default function CVPage() {
                   </a>
                 </div>
                 <p className="text-xs text-secondary leading-relaxed">
-                  Full-stack job portal connecting employers with candidates. Features job
-                  search, application tracking, responsive employer dashboards, and secure auth.
+                  Full-stack job portal connecting employers with candidates.
+                  Features job search, application tracking, responsive employer
+                  dashboards, and secure auth.
                 </p>
                 <div className="flex flex-wrap gap-1 pt-1">
                   {["MongoDB", "Express", "React", "NodeJS"].map((t) => (
@@ -328,8 +339,9 @@ export default function CVPage() {
                   </a>
                 </div>
                 <p className="text-xs text-secondary leading-relaxed">
-                  Accommodation portal for university students offering room bookings, meal plans,
-                  reviews, and resident account management.
+                  Accommodation portal for university students offering room
+                  bookings, meal plans, reviews, and resident account
+                  management.
                 </p>
                 <div className="flex flex-wrap gap-1 pt-1">
                   {["MongoDB", "Express", "React", "NodeJS"].map((t) => (
@@ -359,8 +371,8 @@ export default function CVPage() {
                   </a>
                 </div>
                 <p className="text-xs text-secondary leading-relaxed">
-                  Developer discovery and networking platform allowing engineers to showcase
-                  skills, portfolios, and connect for collaboration.
+                  Developer discovery and networking platform allowing engineers
+                  to showcase skills, portfolios, and connect for collaboration.
                 </p>
                 <div className="flex flex-wrap gap-1 pt-1">
                   {["Next.js", "TypeScript", "Tailwind CSS"].map((t) => (
@@ -390,8 +402,9 @@ export default function CVPage() {
                   </a>
                 </div>
                 <p className="text-xs text-secondary leading-relaxed">
-                  Clean lifestyle & guidance web app offering categorized daily teachings,
-                  clean typography, bookmarking, and responsive reading view.
+                  Clean lifestyle & guidance web app offering categorized daily
+                  teachings, clean typography, bookmarking, and responsive
+                  reading view.
                 </p>
                 <div className="flex flex-wrap gap-1 pt-1">
                   {["React", "Tailwind CSS", "Vercel"].map((t) => (
@@ -420,8 +433,8 @@ export default function CVPage() {
                   Component Architecture
                 </p>
                 <p>
-                  Building modular, maintainable, and reusable UI systems with clean separation of
-                  concerns.
+                  Building modular, maintainable, and reusable UI systems with
+                  clean separation of concerns.
                 </p>
               </div>
               <div className="p-3 border border-border rounded-sm bg-surface/20">
@@ -429,7 +442,8 @@ export default function CVPage() {
                   Performance & SEO
                 </p>
                 <p>
-                  Optimizing bundle sizes, Core Web Vitals, SSR caching, and search metadata in Next.js.
+                  Optimizing bundle sizes, Core Web Vitals, SSR caching, and
+                  search metadata in Next.js.
                 </p>
               </div>
               <div className="p-3 border border-border rounded-sm bg-surface/20">
@@ -437,7 +451,8 @@ export default function CVPage() {
                   Responsive & Accessible
                 </p>
                 <p>
-                  Ensuring fluid layouts, cross-browser consistency, and dark/light mode elegance.
+                  Ensuring fluid layouts, cross-browser consistency, and
+                  dark/light mode elegance.
                 </p>
               </div>
             </div>
@@ -447,7 +462,8 @@ export default function CVPage() {
         {/* Footer info inside print */}
         <div className="py-6 px-6 md:px-10 text-center text-xs text-secondary border-t border-border">
           <p>
-            &copy; {new Date().getFullYear()} Borhan Uddin &bull; Available for freelance & full-time opportunities.
+            &copy; {new Date().getFullYear()} Borhan Uddin &bull; Available for
+            freelance & full-time opportunities.
           </p>
         </div>
       </main>

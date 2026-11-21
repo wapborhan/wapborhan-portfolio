@@ -1,5 +1,3 @@
-import BlockSection from "@/components/BlockSection";
-import SectionHeader from "@/components/SectionHeader";
 import { iconsData } from "@/data/iconsData";
 import Image from "next/image";
 import Link from "next/link";
@@ -12,6 +10,8 @@ import {
   SiTypescript,
   SiWordpress,
 } from "react-icons/si";
+import SectionHeader from "../block/SectionHeader";
+import BlockSection from "../block/BlockSection";
 
 const about = () => {
   return (

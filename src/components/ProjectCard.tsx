@@ -1,77 +1,86 @@
+"use client";
+
 import { ProjectType } from "@/types/project";
 import Link from "next/link";
-import CardBlockSection from "./CardBlockSection";
-// import { FaExternalLinkAlt } from "react-icons/fa";
+import { motion } from "framer-motion";
+import { FiArrowUpRight } from "react-icons/fi";
+import CardBlockSection from "./block/CardBlockSection";
 
 type ProjectCardProps = {
   project: ProjectType;
+  index?: number;
 };
 
-function ProjectCard({ project }: ProjectCardProps) {
+export default function ProjectCard({ project, index = 0 }: ProjectCardProps) {
+  const isDev = Boolean(project?.underDevelopment);
+
   return (
     <CardBlockSection>
-      <Link
-        href={project.url}
-        key={project.id}
-        className={`overflow-hidden aspect-auto cursor-pointer relative group opacity-100 hover:bg-muted/50 transition-all duration-300 rounded-sm ${
-          project?.underDevelopment && "opacity-50"
-        }`}
-        style={{ opacity: 1, transform: "none" }}
+      <motion.div
+        initial={{ opacity: 0, y: 16 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{
+          duration: 0.4,
+          delay: (index % 4) * 0.08,
+          ease: "easeOut",
+        }}
+        className="h-full"
       >
-        <div className="p-4 space-y-4">
-          <h3 className=" drop-shadow-xl text-lg font-semibold mb-1">
-            <span className="tracking-[-0.02em]">
-              <span className="inline-block animate-blink-cursor">
-                {project.title}{" "}
-                {project.underDevelopment && (
-                  <span className="text-sm">(Under Development)</span>
+        <Link
+          href={project.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={`h-full flex flex-col justify-between p-5 md:p-6 cursor-pointer relative group transition-all duration-300 overflow-hidden ${
+            isDev ? "opacity-80 hover:opacity-100" : ""
+          }`}
+        >
+          <div className="space-y-3.5 relative z-10">
+            {/* Header: Title, Badge, and External Link Arrow */}
+            <div className="flex items-start justify-between gap-3">
+              <div className="space-y-1">
+                <h3 className="text-base md:text-lg font-semibold tracking-tight text-foreground group-hover:text-primary transition-colors flex items-center gap-2">
+                  <span>{project.title}</span>
+                </h3>
+
+                {isDev && (
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-amber-500/10 text-amber-500 border border-amber-500/20">
+                    <span className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse" />
+                    Under Development
+                  </span>
                 )}
-              </span>
-            </span>
-          </h3>
-          <p className="text-sm text-secondary drop-shadow-xl" />
-          <p
-            className="whitespace-pre-wrap"
-            aria-label="A multivendor grocery platform where users can shop daily essentials easily."
-            style={{ opacity: 1 }}
-          >
-            <span className="sr-only" style={{ opacity: 1 }}>
-              <p>
-                {project.description?.length > 75
-                  ? project.description.slice(0, 75) + "..."
-                  : project.description}
-              </p>
-            </span>{" "}
-            <span
-              className=""
-              aria-hidden="true"
-              style={{
-                opacity: 1,
-                filter: "blur(0px)",
-                transform: "none",
-              }}
-            >
-              {project.description?.length > 75
-                ? project.description.slice(0, 75) + "..."
-                : project.description}
-            </span>
-          </p>{" "}
-          <p className="flex flex-wrap gap-1">
-            {project.tags.map((tag) => {
-              return (
+              </div>
+
+              {/* Interactive animated corner arrow button */}
+              <div className="w-8 h-8 rounded-full border border-border/80 bg-muted/60 text-secondary group-hover:bg-primary group-hover:text-background group-hover:border-primary group-hover:scale-105 transition-all duration-300 flex items-center justify-center shrink-0">
+                <FiArrowUpRight
+                  size={15}
+                  className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                />
+              </div>
+            </div>
+
+            {/* Description */}
+            <p className="text-xs md:text-sm text-secondary leading-relaxed line-clamp-3 group-hover:text-foreground/90 transition-colors">
+              {project.description}
+            </p>
+          </div>
+
+          {/* Tags Footer */}
+          {project.tags && project.tags.length > 0 && (
+            <div className="flex flex-wrap gap-1.5 pt-4 mt-auto border-t border-border/40 relative z-10">
+              {project.tags.map((tag) => (
                 <span
                   key={tag}
-                  className="inline-flex text-xs font-medium px-2.5 py-1 bg-muted text-secondary rounded-md border border-border"
+                  className="inline-flex items-center text-[11px] font-medium px-2.5 py-0.5 rounded-md bg-muted/70 text-secondary border border-border/70 group-hover:border-primary/20 hover:!border-primary/50 hover:!text-primary transition-all duration-200"
                 >
                   {tag}
                 </span>
-              );
-            })}
-          </p>
-        </div>
-      </Link>
+              ))}
+            </div>
+          )}
+        </Link>
+      </motion.div>
     </CardBlockSection>
   );
 }
-
-export default ProjectCard;

@@ -1,6 +1,27 @@
 @import "tailwindcss";
 
+/* ─── Custom Color Preferences Palette ─── */
+:root {
+  --steel-azure: #134e89;
+  --vivid-orchid: #b80bb5;
+  --sea-green: #078e48;
+  --razzmatazz: #e7106d;
+  --strong-cyan: #1ec5ca;
+  --black: #000000;
+}
+
 @theme {
+  --font-rajdhani: var(--font-rajdhani), sans-serif;
+  --font-sans: var(--font-rajdhani), sans-serif;
+  --font-mono: var(--font-geist-mono), monospace;
+
+  --color-steel-azure: var(--steel-azure);
+  --color-vivid-orchid: var(--vivid-orchid);
+  --color-sea-green: var(--sea-green);
+  --color-razzmatazz: var(--razzmatazz);
+  --color-strong-cyan: var(--strong-cyan);
+  --color-black: var(--black);
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-border: var(--border);
@@ -9,52 +30,118 @@
   --color-secondary: var(--secondary);
   --color-muted: var(--muted);
   --color-surface: var(--surface);
+  --color-accent: var(--accent);
 }
 
-/* ─── Light Theme ─── */
+/* ─── Light Theme Base ─── */
 :root[data-theme="light"] {
   --background: #fafafa;
-  --foreground: #18181b;
+  --foreground: var(--black);
   --border: #e4e4e7;
-  --primary: #059669;
   --text: #18181b;
   --secondary: #71717a;
   --muted: #f4f4f5;
   --surface: #ffffff;
 }
 
-/* ─── Dark Theme ─── */
+/* ─── Dark Theme Base (Refined Midnight-Slate, not flat black) ─── */
 :root[data-theme="dark"] {
-  --background: #09090b;
-  --foreground: #fafafa;
-  --border: #27272a;
-  --primary: #34d399;
-  --text: #f4f4f5;
-  --secondary: #a1a1aa;
-  --muted: #18181b;
-  --surface: #0f0f12;
+  --background: #101520;
+  --foreground: #f1f5f9;
+  --border: #202b3c;
+  --text: #cbd5e1;
+  --secondary: #94a3b8;
+  --muted: #18202e;
+  --surface: #141b27;
+}
+
+/* ─── Color Preference Mappings (Light Mode) ─── */
+:root,
+:root[data-color="sea-green"] {
+  --primary: var(--sea-green);
+  --accent: rgba(7, 142, 72, 0.12);
+}
+
+:root[data-color="steel-azure"] {
+  --primary: var(--steel-azure);
+  --accent: rgba(19, 78, 137, 0.12);
+}
+
+:root[data-color="strong-cyan"] {
+  --primary: var(--strong-cyan);
+  --accent: rgba(30, 197, 202, 0.12);
+}
+
+:root[data-color="razzmatazz"] {
+  --primary: var(--razzmatazz);
+  --accent: rgba(231, 16, 109, 0.12);
+}
+
+:root[data-color="vivid-orchid"] {
+  --primary: var(--vivid-orchid);
+  --accent: rgba(184, 11, 181, 0.12);
+}
+
+:root[data-color="black"] {
+  --primary: var(--black);
+  --accent: rgba(0, 0, 0, 0.08);
+}
+
+/* ─── Color Preference Mappings (Dark Mode Contrast Boost) ─── */
+:root[data-theme="dark"],
+:root[data-theme="dark"][data-color="sea-green"] {
+  --primary: #10b981;
+  --accent: rgba(16, 185, 129, 0.15);
+}
+
+:root[data-theme="dark"][data-color="steel-azure"] {
+  --primary: #38bdf8;
+  --accent: rgba(56, 189, 248, 0.15);
+}
+
+:root[data-theme="dark"][data-color="strong-cyan"] {
+  --primary: var(--strong-cyan);
+  --accent: rgba(30, 197, 202, 0.15);
+}
+
+:root[data-theme="dark"][data-color="razzmatazz"] {
+  --primary: #fb7185;
+  --accent: rgba(251, 113, 133, 0.15);
+}
+
+:root[data-theme="dark"][data-color="vivid-orchid"] {
+  --primary: #e879f9;
+  --accent: rgba(232, 121, 249, 0.15);
+}
+
+:root[data-theme="dark"][data-color="black"] {
+  --primary: #f8fafc;
+  --accent: rgba(248, 250, 252, 0.12);
 }
 
 /* ─── Base ─── */
 html {
   scroll-behavior: smooth;
-}
-
-* {
-  transition-property: background-color, border-color, color, box-shadow;
-  transition-duration: 0.2s;
-  transition-timing-function: ease;
-}
-
-/* Opt out of the global color transition for elements that animate transform/layout */
-a, button, img, svg, .dock, .dock * {
-  transition-property: none;
+  font-family: var(--font-rajdhani), "Rajdhani", sans-serif;
 }
 
 body {
+  font-family: var(--font-rajdhani), "Rajdhani", sans-serif;
   background-color: var(--background);
   color: var(--text);
-  border-color: var(--border) !important;
+}
+
+/* Smooth theme switch — only color properties, only on containers */
+body,
+nav,
+header,
+main,
+section,
+footer,
+div,
+aside,
+article {
+  transition: background-color 0.35s ease, border-color 0.35s ease, color 0.35s ease;
 }
 
 .border-border {
@@ -111,6 +198,11 @@ article ol li {
   to { opacity: 1; }
 }
 
+@keyframes subtle-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
 .animate-blink-cursor {
   animation: blink-cursor 2.5s ease-in-out infinite;
 }
@@ -121,6 +213,10 @@ article ol li {
 
 .animate-fade-in {
   animation: fade-in 0.5s ease-out both;
+}
+
+.animate-subtle-float {
+  animation: subtle-float 3s ease-in-out infinite;
 }
 
 /* Stagger children animation delays */
@@ -153,7 +249,7 @@ article ol li {
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border: 1px solid var(--border);
-  box-shadow: 0 4px 24px -4px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 4px 24px -4px rgba(0, 0, 0, 0.12);
 }
 
 .dock .dock-container .li-bin {
@@ -180,7 +276,7 @@ article ol li {
   width: 50px;
   height: 50px;
   vertical-align: bottom;
-  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), margin 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), margin 0.25s cubic-bezier(0.4, 0, 0.2, 1);
   transform-origin: 50% 100%;
   cursor: pointer;
   padding: 0px 10px;
@@ -218,14 +314,14 @@ article ol li {
 }
 
 .dock .dock-container li .ico {
-  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .dock .dock-container li .ico-bin {
   width: 94% !important;
   height: 94% !important;
   object-fit: cover;
-  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .dock .dock-container li .ico-bin:hover {
