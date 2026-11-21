@@ -15,78 +15,18 @@ import {
 } from "react-icons/fa6";
 import BlockSection from "../block/BlockSection";
 import SectionHeader from "../block/SectionHeader";
+import { useLanguage } from "@/context/LanguageContext";
 
-interface FeatureItem {
-  id: string;
-  title: string;
-  icon: React.ComponentType<{ size?: number; className?: string }>;
-  description: string;
-}
-
-const features: FeatureItem[] = [
-  {
-    id: "01",
-    title: "Always On Time",
-    icon: FaClock,
-    description:
-      "I will deliver your project on time so that you can start your business with your previous plan.",
-  },
-  {
-    id: "02",
-    title: "Hard Working",
-    icon: FaFire,
-    description:
-      "I am a hard working person who always works hard for his clients. So, there is no way to delay.",
-  },
-  {
-    id: "03",
-    title: "24/7 Availability",
-    icon: FaHeadset,
-    description:
-      "I am here to help you always. If you are facing any kind of problem then you can contact me 24/7.",
-  },
-  {
-    id: "04",
-    title: "Professional Work",
-    icon: FaAward,
-    description:
-      "I am a Professional Web Designer and Developer. So, I always here to design your website professionally.",
-  },
-  {
-    id: "05",
-    title: "High Security",
-    icon: FaShieldHalved,
-    description:
-      "Security is one of the most important issues for a website. So, I always work carefully to protect your website properly.",
-  },
-  {
-    id: "06",
-    title: "100% Satisfaction",
-    icon: FaCircleCheck,
-    description:
-      "I always take corrections from clients before submitting project and work as a way of the most satisfaction.",
-  },
-  {
-    id: "07",
-    title: "After Selling Support",
-    icon: FaHandshakeAngle,
-    description:
-      "I will provide after selling support. The support will not be paid but if there is any big issue you may charge for solution.",
-  },
-  {
-    id: "08",
-    title: "Speed Optimization",
-    icon: FaBolt,
-    description:
-      "I will optimize speed of your website around 90 in all page speed tools with plugins or manually.",
-  },
-  {
-    id: "09",
-    title: "Contact Form Setup",
-    icon: FaEnvelopeOpenText,
-    description:
-      "I will set your contact form so that people can reach you via Email. I will use Contact form 7 or WP form.",
-  },
+const featureIcons = [
+  FaClock,
+  FaFire,
+  FaHeadset,
+  FaAward,
+  FaShieldHalved,
+  FaCircleCheck,
+  FaHandshakeAngle,
+  FaBolt,
+  FaEnvelopeOpenText,
 ];
 
 const getBorderClasses = (index: number) => {
@@ -111,15 +51,17 @@ const getBorderClasses = (index: number) => {
 };
 
 const WhyChooseMe: FC = () => {
+  const { t } = useLanguage();
+
   return (
     <>
       <div id="why-choose-me"></div>
-      <SectionHeader title="Why Choose Me" />
+      <SectionHeader title={t.whyChooseMe.sectionTitle} />
       <BlockSection>
         <div className="w-full">
           <div className="grid grid-cols-1 md:grid-cols-3">
-            {features.map((item, index) => {
-              const Icon = item.icon;
+            {t.whyChooseMe.features.map((item, index) => {
+              const Icon = featureIcons[index] || FaAward;
               return (
                 <motion.div
                   key={item.id}
@@ -144,7 +86,7 @@ const WhyChooseMe: FC = () => {
                       <span className="font-mono text-xs font-semibold px-3 py-1 rounded-full bg-muted border border-border text-primary inline-flex items-center gap-2 tracking-wider">
                         <span>{item.id}</span>
                         <span className="text-[10px] text-secondary font-sans uppercase tracking-wider">
-                          Feature
+                          {t.whyChooseMe.featureBadge}
                         </span>
                       </span>
 

@@ -5,16 +5,17 @@ import { motion } from "framer-motion";
 import { FaCode, FaServer, FaDatabase, FaWrench } from "react-icons/fa6";
 import BlockSection from "../block/BlockSection";
 import SectionHeader from "../block/SectionHeader";
+import { useLanguage } from "@/context/LanguageContext";
 
 interface SkillCategory {
-  title: string;
+  key: "frontend" | "backend" | "databases" | "devops";
   icon: React.ComponentType<{ size?: number; className?: string }>;
   skills: string[];
 }
 
 const skillCategories: SkillCategory[] = [
   {
-    title: "Frontend Stack",
+    key: "frontend",
     icon: FaCode,
     skills: [
       "JavaScript (ES6+)",
@@ -29,7 +30,7 @@ const skillCategories: SkillCategory[] = [
     ],
   },
   {
-    title: "Backend Stack",
+    key: "backend",
     icon: FaServer,
     skills: [
       "Node.js",
@@ -40,12 +41,12 @@ const skillCategories: SkillCategory[] = [
     ],
   },
   {
-    title: "Databases & Cloud",
+    key: "databases",
     icon: FaDatabase,
     skills: ["MongoDB", "MongoDB Atlas", "MySQL", "Firebase"],
   },
   {
-    title: "DevOps & Tools",
+    key: "devops",
     icon: FaWrench,
     skills: [
       "Git",
@@ -75,18 +76,23 @@ const getBorderClasses = (index: number) => {
 };
 
 const Skills: FC = () => {
+  const { t } = useLanguage();
+
   return (
     <>
       <div id="skills"></div>
-      <SectionHeader title="Skills & Tech Stack" />
+      <SectionHeader title={t.skills.sectionTitle} />
       <BlockSection>
         <div className="w-full">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4">
             {skillCategories.map((category, index) => {
               const Icon = category.icon;
+              const categoryTitle = t.skills.categories[category.key];
+              const stepNumber = `0${index + 1}`;
+
               return (
                 <motion.div
-                  key={category.title}
+                  key={category.key}
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.2 }}
@@ -96,7 +102,7 @@ const Skills: FC = () => {
                     ease: "easeOut",
                   }}
                   className={`p-6 md:p-8 flex flex-col justify-between group hover:bg-surface/30 transition-all duration-300 relative overflow-hidden ${getBorderClasses(
-                    index
+                    index,
                   )}`}
                 >
                   {/* Subtle top indicator bar on hover */}
@@ -106,9 +112,9 @@ const Skills: FC = () => {
                     {/* Category badge & icon header */}
                     <div className="flex items-center justify-between gap-3 mb-6">
                       <span className="font-mono text-xs font-semibold px-3 py-1 rounded-full bg-muted border border-border text-primary inline-flex items-center gap-2 tracking-wider">
-                        <span>{`0${index + 1}`}</span>
+                        <span>{stepNumber}</span>
                         <span className="text-[10px] text-secondary font-sans uppercase tracking-wider">
-                          {category.skills.length} Techs
+                          {category.skills.length} {t.skills.techsBadge}
                         </span>
                       </span>
 
@@ -119,7 +125,7 @@ const Skills: FC = () => {
 
                     {/* Category Title */}
                     <h3 className="text-xl md:text-2xl font-semibold tracking-tight text-foreground group-hover:text-primary transition-colors mb-4">
-                      {category.title}
+                      {categoryTitle}
                     </h3>
 
                     {/* Skills badges */}

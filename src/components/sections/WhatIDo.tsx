@@ -4,53 +4,30 @@ import { FC } from "react";
 import { motion } from "framer-motion";
 import BlockSection from "../block/BlockSection";
 import SectionHeader from "../block/SectionHeader";
-import { FaComments, FaLayerGroup, FaRocket, FaArrowRight } from "react-icons/fa6";
+import {
+  FaComments,
+  FaLayerGroup,
+  FaRocket,
+  FaArrowRight,
+} from "react-icons/fa6";
+import { useLanguage } from "@/context/LanguageContext";
 
-interface ProcessStep {
-  step: string;
-  hasArrow: boolean;
-  title: string;
-  icon: React.ComponentType<{ size?: number; className?: string }>;
-  description: string;
-}
-
-const steps: ProcessStep[] = [
-  {
-    step: "01",
-    hasArrow: true,
-    title: "Project Introduction",
-    icon: FaComments,
-    description:
-      "I explore your expectations and the ideas (if any) you have. Assist you to make a clean brief, then dig deeper to identify the achievable best solution. Email is the preferred communication method at this stage. When you decide to work with us, we get together to create a detailed brief with assumptions and constraints.",
-  },
-  {
-    step: "02",
-    hasArrow: true,
-    title: "Research & Concept",
-    icon: FaLayerGroup,
-    description:
-      "The objective of this stage is to define the project scope, technical requirements, and milestones. Your project starts to get a face based on your information. I will create the visual(s) and design guidelines for your approval, and start working on approved visual(s) to ensure it looks as expected based on your review feedback.",
-  },
-  {
-    step: "03",
-    hasArrow: false,
-    title: "Project Termination",
-    icon: FaRocket,
-    description:
-      "I will work through the checklist before it goes live. After making it live, we will be there for any urgent bug fixes. We will share documentation, including video instructions so that you can reference them for any updates/fixes. I’ll be here for any help and advice.",
-  },
-];
+const stepIcons = [FaComments, FaLayerGroup, FaRocket];
 
 const WhatIDo: FC = () => {
+  const { t } = useLanguage();
+
   return (
     <>
       <div id="what-i-do"></div>
-      <SectionHeader title="What I Do" />
+      <SectionHeader title={t.whatIDo.sectionTitle} />
       <BlockSection>
         <div className="w-full">
           <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-border">
-            {steps.map((item, index) => {
-              const Icon = item.icon;
+            {t.whatIDo.steps.map((item, index) => {
+              const Icon = stepIcons[index] || FaRocket;
+              const hasArrow = index < 2;
+
               return (
                 <motion.div
                   key={item.step}
@@ -72,14 +49,14 @@ const WhatIDo: FC = () => {
                     <div className="flex items-center justify-between gap-3 mb-6">
                       <span className="font-mono text-xs font-semibold px-3 py-1 rounded-full bg-muted border border-border text-primary inline-flex items-center gap-2 tracking-wider">
                         <span>{item.step}</span>
-                        {item.hasArrow ? (
+                        {hasArrow ? (
                           <FaArrowRight
                             size={10}
                             className="text-secondary group-hover:text-primary group-hover:translate-x-0.5 transition-all duration-200"
                           />
                         ) : (
                           <span className="text-[10px] text-secondary font-sans uppercase tracking-wider">
-                            Live
+                            {item.liveBadge || "Live"}
                           </span>
                         )}
                       </span>

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { FiArrowUpRight } from "react-icons/fi";
 import CardBlockSection from "./block/CardBlockSection";
+import { useLanguage } from "@/context/LanguageContext";
 
 type ProjectCardProps = {
   project: ProjectType;
@@ -12,6 +13,7 @@ type ProjectCardProps = {
 };
 
 export default function ProjectCard({ project, index = 0 }: ProjectCardProps) {
+  const { t } = useLanguage();
   const isDev = Boolean(project?.underDevelopment);
 
   return (
@@ -46,7 +48,7 @@ export default function ProjectCard({ project, index = 0 }: ProjectCardProps) {
                 {isDev && (
                   <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-amber-500/10 text-amber-500 border border-amber-500/20">
                     <span className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse" />
-                    Under Development
+                    {t.projects.underDevelopment}
                   </span>
                 )}
               </div>

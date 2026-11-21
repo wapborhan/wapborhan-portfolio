@@ -1,22 +1,35 @@
+"use client";
+
 import ThemeSwitcher from "@/components/ThemeSwitcher";
 import ColorPreferenceSwitcher from "@/components/ColorPreferenceSwitcher";
+import LanguageSwitcher from "@/components/LanguageSwitcher";
+import { useLanguage } from "@/context/LanguageContext";
 import Link from "next/link";
+import { motion } from "framer-motion";
 
 type Props = {};
 
 function NavBar({}: Props) {
+  const { t } = useLanguage();
+
   return (
-    <nav className="w-full border-y px-4 md:px-0 fixed z-20 transition-all duration-300 bg-surface/80 backdrop-blur-md top-4 border-border">
+    <motion.nav
+      initial={{ opacity: 0, y: -20 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.45, ease: "easeOut" }}
+      className="w-full border-y px-4 md:px-0 fixed z-20 transition-all duration-300 bg-surface/80 backdrop-blur-md top-4 border-border"
+    >
       <div className="w-full md:max-w-6xl mx-auto border-x border-border flex justify-between items-center py-2 px-5 md:px-14">
-        <div className="flex gap-8 items-center">
+        <div className="flex gap-6 sm:gap-8 items-center">
           <Link
-            className="relative py-2 text-secondary hover:text-primary focus:text-primary transition-all duration-300 before:opacity-0 focus:before:opacity-0 before:content-[''] before:absolute before:left-1/2 before:transform before:-translate-x-1/2 before:bottom-1 before:w-2 before:h-px before:rounded-lg before:bg-primary/80 text-primary! before:opacity-0!"
+            className="relative py-2 text-secondary hover:text-primary focus:text-primary transition-all duration-300 before:opacity-0 focus:before:opacity-0 before:content-[''] before:absolute before:left-1/2 before:transform before:-translate-x-1/2 before:bottom-1 before:w-2 before:h-px before:rounded-lg before:bg-primary/80 text-primary! before:opacity-0! group"
             href="/"
+            title={t.nav.home}
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
-              width="22"
-              height="22"
+              width={22}
+              height={22}
               viewBox="0 0 24 24"
               fill="none"
               color="currentColor"
@@ -39,18 +52,19 @@ function NavBar({}: Props) {
                 strokeWidth="1.3"
               ></path>
             </svg>
-            <span className="hidden text-xs px-1 border rounded-sm absolute top-14 left-1/2 transform -translate-x-1/2">
-              Home
+            <span className="hidden group-hover:block text-xs px-1.5 py-0.5 border border-border bg-surface rounded-sm absolute top-12 left-1/2 transform -translate-x-1/2 whitespace-nowrap shadow-sm">
+              {t.nav.home}
             </span>
           </Link>
           <Link
-            className="relative py-2 text-secondary hover:text-primary focus:text-primary transition-all duration-300 before:opacity-0 focus:before:opacity-0 before:content-[''] before:absolute before:left-1/2 before:transform before:-translate-x-1/2 before:bottom-1 before:w-2 before:h-px before:rounded-lg before:bg-primary/80 "
+            className="relative py-2 text-secondary hover:text-primary focus:text-primary transition-all duration-300 before:opacity-0 focus:before:opacity-0 before:content-[''] before:absolute before:left-1/2 before:transform before:-translate-x-1/2 before:bottom-1 before:w-2 before:h-px before:rounded-lg before:bg-primary/80 group"
             href="#about"
+            title={t.nav.about}
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
-              width="22"
-              height="22"
+              width={22}
+              height={22}
               viewBox="0 0 24 24"
               fill="none"
               color="currentColor"
@@ -66,27 +80,28 @@ function NavBar({}: Props) {
                 strokeWidth="1.3"
               ></path>
               <circle
-                cx="12"
-                cy="7.5"
-                r="3.5"
+                cx={12}
+                cy={7.5}
+                r={3.5}
                 stroke="currentColor"
                 strokeLinecap="round"
                 strokeLinejoin="round"
                 strokeWidth="1.3"
               ></circle>
             </svg>
-            <span className="hidden text-xs px-1 border rounded-sm absolute top-14 left-1/2 transform -translate-x-1/2">
-              About
+            <span className="hidden group-hover:block text-xs px-1.5 py-0.5 border border-border bg-surface rounded-sm absolute top-12 left-1/2 transform -translate-x-1/2 whitespace-nowrap shadow-sm">
+              {t.nav.about}
             </span>
           </Link>
           <Link
-            className="relative py-2 text-secondary hover:text-primary focus:text-primary transition-all duration-300 before:opacity-0 focus:before:opacity-0 before:content-[''] before:absolute before:left-1/2 before:transform before:-translate-x-1/2 before:bottom-1 before:w-2 before:h-px before:rounded-lg before:bg-primary/80 "
+            className="relative py-2 text-secondary hover:text-primary focus:text-primary transition-all duration-300 before:opacity-0 focus:before:opacity-0 before:content-[''] before:absolute before:left-1/2 before:transform before:-translate-x-1/2 before:bottom-1 before:w-2 before:h-px before:rounded-lg before:bg-primary/80 group"
             href="#projects"
+            title={t.nav.projects}
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
-              width="22"
-              height="22"
+              width={22}
+              height={22}
               viewBox="0 0 24 24"
               fill="none"
               color="currentColor"
@@ -109,18 +124,19 @@ function NavBar({}: Props) {
                 strokeWidth="1.3"
               ></path>
             </svg>
-            <span className="hidden text-xs px-1 border rounded-sm absolute top-14 left-1/2 transform -translate-x-1/2">
-              Projects
+            <span className="hidden group-hover:block text-xs px-1.5 py-0.5 border border-border bg-surface rounded-sm absolute top-12 left-1/2 transform -translate-x-1/2 whitespace-nowrap shadow-sm">
+              {t.nav.projects}
             </span>
           </Link>
           <Link
-            className="relative py-2 text-secondary hover:text-primary focus:text-primary transition-all duration-300 before:opacity-0 focus:before:opacity-0 before:content-[''] before:absolute before:left-1/2 before:transform before:-translate-x-1/2 before:bottom-1 before:w-2 before:h-px before:rounded-lg before:bg-primary/80 "
+            className="relative py-2 text-secondary hover:text-primary focus:text-primary transition-all duration-300 before:opacity-0 focus:before:opacity-0 before:content-[''] before:absolute before:left-1/2 before:transform before:-translate-x-1/2 before:bottom-1 before:w-2 before:h-px before:rounded-lg before:bg-primary/80 group"
             href="#contact"
+            title={t.nav.contact}
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
-              width="22"
-              height="22"
+              width={22}
+              height={22}
               viewBox="0 0 24 24"
               fill="none"
               color="currentColor"
@@ -157,17 +173,18 @@ function NavBar({}: Props) {
                 strokeWidth="1.3"
               ></path>
             </svg>
-            <span className="hidden text-xs px-1 border rounded-sm absolute top-14 left-1/2 transform -translate-x-1/2">
-              Products
+            <span className="hidden group-hover:block text-xs px-1.5 py-0.5 border border-border bg-surface rounded-sm absolute top-12 left-1/2 transform -translate-x-1/2 whitespace-nowrap shadow-sm">
+              {t.nav.contact}
             </span>
           </Link>
         </div>
-        <div className="flex items-center justify-end gap-1 sm:gap-2">
+        <div className="flex items-center justify-end gap-1.5 sm:gap-2">
+          <LanguageSwitcher />
           <ColorPreferenceSwitcher />
           <ThemeSwitcher />
         </div>
       </div>
-    </nav>
+    </motion.nav>
   );
 }
 

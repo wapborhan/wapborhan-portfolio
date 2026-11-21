@@ -1,6 +1,7 @@
-import { iconsData } from "@/data/iconsData";
-import Image from "next/image";
+"use client";
+
 import Link from "next/link";
+import { motion } from "framer-motion";
 import {
   SiExpress,
   SiMongodb,
@@ -12,221 +13,174 @@ import {
 } from "react-icons/si";
 import SectionHeader from "../block/SectionHeader";
 import BlockSection from "../block/BlockSection";
+import { useLanguage } from "@/context/LanguageContext";
 
-const about = () => {
+const techIcons = [
+  {
+    title: "TypeScript",
+    href: "https://www.typescriptlang.org/",
+    icon: <SiTypescript color="#3178c6" size={24} />,
+  },
+  {
+    title: "React",
+    href: "https://react.dev/",
+    icon: <SiReact color="#81ecff" size={24} />,
+  },
+  {
+    title: "Next.js",
+    href: "https://nextjs.org/",
+    icon: <SiNextdotjs className="text-foreground" size={24} />,
+  },
+  {
+    title: "Node.js",
+    href: "https://nodejs.org/",
+    icon: <SiNodedotjs color="#41873f" size={24} />,
+  },
+  {
+    title: "MongoDB",
+    href: "https://mongodb.com/",
+    icon: <SiMongodb color="#1f6f1d" size={24} />,
+  },
+  {
+    title: "Express.js",
+    href: "https://expressjs.com/",
+    icon: <SiExpress className="text-secondary" size={24} />,
+  },
+];
+
+const About = () => {
+  const { t } = useLanguage();
+
   return (
     <>
       <div id="about"></div>
-      <SectionHeader title="About Me" />
+      <SectionHeader title={t.about.sectionTitle} />
       <BlockSection>
-        <div
-          className="w-full px-5 py-2"
-          style={{ opacity: 1, transform: "none" }}
-        >
-          {" "}
-          <div className="w-full space-y-3">
-            <h3 className="text-justify mb-4">
-              Aspiring Front-End Developer, <strong>React.js </strong> &{" "}
-              <strong>Next.js </strong>
-              Specialist, Passionate about Building User-Centered Web
-              Applications
+        <div className="w-full px-5 py-2">
+          {/* Top Intro & Bio */}
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.45, ease: "easeOut" }}
+            className="w-full space-y-3"
+          >
+            <h3 className="text-justify mb-4 text-base md:text-lg font-medium leading-relaxed">
+              {t.about.tagline}
             </h3>
-            <p className="mt-4 text-justify">
-              I am a Front-End Developer with a passion for building clean,
-              efficient, and user-friendly web applications. While specializing
-              in frontend development, I also have solid experience in backend
-              development, I’ve worked on several projects ranging from small
-              business websites to dynamic web apps. I’m skilled in{" "}
-              <strong>responsive design</strong>,{" "}
-              <strong>component-based architecture</strong>, and ensuring{" "}
-              <strong>cross-browser compatibility</strong>.
+            <p className="mt-4 text-justify text-secondary leading-relaxed text-sm md:text-base">
+              {t.about.p1}
             </p>
-            <p className="mt-4 text-justify">
-              My experience with <strong>Next.js</strong> allows me to optimize
-              sites for speed and SEO, delivering better user experiences.
+            <p className="mt-4 text-justify text-secondary leading-relaxed text-sm md:text-base">
+              {t.about.p2}
             </p>
-            <div className="my-8 flex flex-wrap gap-2 items-center">
-              I mostly work with
-              <Link
-                title="TypeScript"
-                href="https://www.typescriptlang.org/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mx-1"
+
+            <div className="my-8 flex flex-wrap gap-2 items-center text-sm md:text-base">
+              <span>{t.about.workWith}</span>
+              {techIcons.map((item, index) => (
+                <motion.span
+                  key={item.title}
+                  initial={{ opacity: 0, scale: 0.8 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: 0.1 + index * 0.05, duration: 0.3 }}
+                >
+                  <Link
+                    title={item.title}
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mx-1 inline-block hover:scale-110 transition-transform"
+                  >
+                    {item.icon}
+                  </Link>
+                </motion.span>
+              ))}
+              . <span>{t.about.alsoWorkedWith}</span>
+              <motion.span
+                initial={{ opacity: 0, scale: 0.8 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.45, duration: 0.3 }}
               >
-                <SiTypescript color="#3178c6" size={25} />
-              </Link>
-              <Link
-                title="React"
-                href="https://react.dev/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mx-1"
-              >
-                <SiReact color="#81ecff" size={25} />
-              </Link>
-              <a
-                title="Next.js"
-                href="https://nextjs.org/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mx-1"
-              >
-                <SiNextdotjs className="text-foreground" size={25} />
-              </a>{" "}
-              <a
-                title="Node.js"
-                href="https://nodejs.org/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mx-1"
-              >
-                <SiNodedotjs color="#41873f" size={25} />
-              </a>{" "}
-              <a
-                title="Mongodb"
-                href="https://mongodb.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mx-1"
-              >
-                <SiMongodb color="#1f6f1d" size={25} />
-              </a>
-              <a
-                title="Mongodb"
-                href="https://express.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mx-1"
-              >
-                <SiExpress className="text-secondary" size={25} />
-              </a>
-              . <span>I also got chance to work with </span>
-              <a
-                title="WordPress"
-                href="https://wordpress.org/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mx-1"
-              >
-                <SiWordpress color="#21759b" size={25} />
-              </a>{" "}
+                <a
+                  title="WordPress"
+                  href="https://wordpress.org/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mx-1 inline-block hover:scale-110 transition-transform"
+                >
+                  <SiWordpress color="#21759b" size={24} />
+                </a>
+              </motion.span>
               .
             </div>
-          </div>
-          <div className="prose prose-neutral dark:prose-invert max-w-none">
-            {/* <p className="my-2">
-              Hi, I’m <strong>Borhan Uddin</strong>, a{" "}
-              <strong>Frontend Developer</strong> and{" "}
-              <strong>Junior Full Stack Developer</strong>.
-              <br />
-              I’m passionate about creating modern, user-focused, and visually
-              engaging web applications that combine creativity with strong
-              technical precision.
-            </p> */}
+          </motion.div>
 
-            <h2 className="text-2xl font-semibold my-3">💼 What I Do</h2>
-            <p className="my-2">
-              I specialize in building{" "}
-              <strong>
-                high-quality, scalable, and responsive web applications
-              </strong>{" "}
-              using modern frameworks and design systems.
-              <br />
-              My work ranges from developing <strong>
-                AI-powered tools
-              </strong>{" "}
-              to designing <strong>interactive interfaces</strong> that make
-              digital experiences more human.
+          {/* Experience / What I Do Details */}
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.45, delay: 0.1, ease: "easeOut" }}
+            className="prose prose-neutral dark:prose-invert max-w-none pt-4 border-t border-border/60"
+          >
+            <h2 className="text-xl md:text-2xl font-semibold my-3 text-foreground">
+              {t.about.whatIDoHeading}
+            </h2>
+            <p className="my-2 text-secondary leading-relaxed text-sm md:text-base">
+              {t.about.whatIDoP1}
             </p>
-            <p className="my-2">
-              At <strong>Crafely</strong>, I’ve:
+            <p className="my-2 font-medium text-foreground text-sm md:text-base">
+              {t.about.crafelyHeading}
             </p>
-            <ul className="list-disc pl-6 my-2">
-              <li className="my-1">
-                Developed a{" "}
-                <strong>WooCommerce-based Multivendor POS system</strong> with a
-                smooth, adaptive UI.
-              </li>
-              <li className="my-1">
-                Built an <strong>AI Form Builder</strong> that automates
-                workflows and reduces manual effort.
-              </li>
-              <li className="my-1">
-                Contributed to an <strong>AI-powered Presentation Maker</strong>{" "}
-                for dynamic content generation.
-              </li>
-              <li className="my-1">
-                Created <strong>AI prompt tools</strong> that streamline team
-                productivity.
-              </li>
+            <ul className="list-disc pl-6 my-2 space-y-1 text-secondary text-sm md:text-base">
+              {t.about.crafelyList.map((item, idx) => (
+                <motion.li
+                  key={idx}
+                  initial={{ opacity: 0, x: -10 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: 0.05 * idx, duration: 0.3 }}
+                  className="my-1"
+                >
+                  {item}
+                </motion.li>
+              ))}
             </ul>
-            <p className="my-2">
-              My process always centers around{" "}
-              <strong>clarity, performance, and user experience</strong> —
-              blending functionality with elegant design.
-              <br />
-              <br />
+            <p className="my-3 text-secondary leading-relaxed text-sm md:text-base">
+              {t.about.processText}
             </p>
-            <h2 className="text-2xl font-semibold my-3">⚙️ Tech Stacks</h2>
-            <p className="my-2">Here’s what I love working with:</p>
-            <p className="my-2">
-              <strong>Frontend:</strong> Javascript, TypeScript, React.js,
-              Next.js, HTML5
-              <br />
-              <strong>Styling:</strong> Tailwind CSS, Shadcn UI, Bootstrap,
-              <br />
-              <strong>Backend &amp; Integration:</strong> Node.js, Express.js,
-              <br />
-              <strong>Databases:</strong> MongoDB,
-              <br />
-              <strong>DevOps & Tools:</strong> Git/GitHub, Postman, Figma,
-              MongoDB Atlas
-              <br />
-              <br />
+
+            <h2 className="text-xl md:text-2xl font-semibold my-3 text-foreground">
+              {t.about.techStacksHeading}
+            </h2>
+            <p className="my-2 text-secondary text-sm md:text-base">
+              {t.about.techStacksIntro}
             </p>
-            {/* <h2 className="text-2xl font-semibold my-3">💫 What Drives Me</h2>
-            <p className="my-2">
-              What truly drives me is the{" "}
-              <strong>
-                challenge of transforming ideas into real, functional
-                experiences
-              </strong>
-              .<br />I believe great software isn’t just about writing code —
-              it’s about crafting something that connects people, simplifies
-              processes, and sparks inspiration.
-            </p>
-            <p className="my-2">
-              Every line of code I write is guided by{" "}
-              <strong>
-                curiosity, craftsmanship, and the desire to build something
-                meaningful
+            <p className="my-2 text-secondary text-sm md:text-base leading-relaxed">
+              <strong className="text-foreground">Frontend:</strong> JavaScript,
+              TypeScript, React.js, Next.js, HTML5
+              <br />
+              <strong className="text-foreground">Styling:</strong> Tailwind
+              CSS, Shadcn UI, Bootstrap
+              <br />
+              <strong className="text-foreground">
+                Backend &amp; Integration:
               </strong>{" "}
-              that leaves a positive impact on users and businesses alike.
+              Node.js, Express.js, REST APIs
               <br />
+              <strong className="text-foreground">Databases:</strong> MongoDB,
+              MySQL, Firebase
               <br />
+              <strong className="text-foreground">DevOps &amp; Tools:</strong>{" "}
+              Git, GitHub, Postman, Figma, Vercel
             </p>
-            <h2 className="text-2xl font-semibold my-3">🌱 Beyond Code</h2>
-            <p className="my-2">
-              Outside of development, I love exploring{" "}
-              <strong>UI/UX design trends</strong>, experimenting with{" "}
-              <strong>AI tools</strong>, and learning how technology can solve
-              everyday problems creatively.
-            </p>
-            <p className="my-2">
-              I’m a lifelong learner who values{" "}
-              <strong>growth, collaboration, and continuous improvement</strong>{" "}
-              — both as a developer and as a creator.
-              <br />
-              Whether I’m contributing to a team project or building a personal
-              idea, I aim to bring clarity, innovation, and joy to everything I
-              do.
-            </p> */}
-          </div>
+          </motion.div>
         </div>
       </BlockSection>
     </>
   );
 };
 
-export default about;
+export default About;

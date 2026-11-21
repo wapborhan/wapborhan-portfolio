@@ -11,8 +11,8 @@
 }
 
 @theme {
-  --font-rajdhani: var(--font-rajdhani), sans-serif;
-  --font-sans: var(--font-rajdhani), sans-serif;
+  --font-rajdhani: var(--font-rajdhani), "Hind Siliguri", "SolaimanLipi", system-ui, sans-serif;
+  --font-sans: var(--font-rajdhani), "SolaimanLipi", "Hind Siliguri", system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), monospace;
 
   --color-steel-azure: var(--steel-azure);
@@ -345,3 +345,38 @@ article ol li {
 .li-15:hover .name {
   visibility: visible !important;
 }
+
+/* ─── Bengali Typography Rules ─── */
+:root[lang="bn"] {
+  --font-sans: "SolaimanLipi", "Hind Siliguri", sans-serif;
+  font-family: "SolaimanLipi", "Hind Siliguri", sans-serif;
+}
+
+:root[lang="bn"] body {
+  font-family: "SolaimanLipi", "Hind Siliguri", sans-serif;
+}
+
+/* Headings use Hind Siliguri for Bengali */
+:root[lang="bn"] h1,
+:root[lang="bn"] h2,
+:root[lang="bn"] h3,
+:root[lang="bn"] h4,
+:root[lang="bn"] h5,
+:root[lang="bn"] h6,
+:root[lang="bn"] .font-heading {
+  font-family: "Hind Siliguri", "SolaimanLipi", sans-serif;
+}
+
+/* Numbers and monospace elements preserve their numeric fonts */
+:root[lang="bn"] .font-mono,
+:root[lang="bn"] code,
+:root[lang="bn"] kbd,
+:root[lang="bn"] pre,
+:root[lang="bn"] [data-number] {
+  font-family: var(--font-geist-mono), monospace !important;
+}
+
+:root[lang="bn"] .font-rajdhani {
+  font-family: var(--font-rajdhani), sans-serif !important;
+}
+

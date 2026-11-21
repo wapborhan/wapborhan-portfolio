@@ -1,18 +1,27 @@
+"use client";
+
 import { iconsData } from "@/data/iconsData";
 import Link from "next/link";
 import SingleBlockSection from "../block/SingleBlockSection";
+import { useLanguage } from "@/context/LanguageContext";
+import { motion } from "framer-motion";
 
 type Props = {};
 
 function Info({}: Props) {
+  const { t, language } = useLanguage();
+
   return (
     <div className="px-4 md:px-0" id="home">
       <SingleBlockSection>
-        <div
-          className="md:flex space-y-4 w-full pt-22 md:pt-[5.9rem]"
-          style={{ opacity: 1, transform: "none" }}
-        >
-          <div className="w-auto border-y border-border my-10 px-10">
+        <div className="md:flex space-y-4 md:space-y-0 w-full pt-22 md:pt-[5.9rem]">
+          {/* Avatar and Socials Box */}
+          <motion.div
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.5, ease: "easeOut" }}
+            className="w-auto border-y border-border my-10 px-10"
+          >
             <div className="w-auto h-[calc(100%+5rem)] border-x border-border -mt-10 -mb-10 py-10 md:w-52! md:-mr-10">
               <div className="w-full aspect-square overflow-hidden relative group">
                 <img
@@ -39,7 +48,6 @@ function Info({}: Props) {
                       viewBox="0 0 24 24"
                       fill="none"
                       color="currentColor"
-                      className=""
                       strokeWidth="1.5"
                       stroke="currentColor"
                     >
@@ -58,100 +66,131 @@ function Info({}: Props) {
                         strokeWidth="1.5"
                       />
                     </svg>
-                    <div className="px-1 rounded-sm border-border/40 shadow bg-foreground/70 text-xs text-nowrap text-background absolute -bottom-5 right-0 opacity-0 group-hover/btn:opacity-100 transition-all duration-300 delay-150 ">
-                      Go to CV
+                    <div className="px-1.5 py-0.5 rounded-sm border-border/40 shadow bg-foreground/80 text-xs text-nowrap text-background absolute -bottom-5 right-0 opacity-0 group-hover/btn:opacity-100 transition-all duration-300 delay-150">
+                      {t.info.goToCV}
                     </div>
                   </div>
                 </Link>
               </div>
+
               <div className="p-2 py-2.5">
                 <div className="flex gap-2.5 justify-center text-secondary/90 py-4 pt-2.5">
                   {iconsData.map((item, index) => {
                     const Icon = item.icon;
                     return (
-                      <Link
-                        href={item?.link}
-                        target="_blank"
-                        rel="noopener noreferrer"
+                      <motion.div
                         key={index}
-                        className={`li-${index + 1} hover:text-primary hover:-translate-y-0.5 transition-all duration-200`}
+                        initial={{ opacity: 0, y: 10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{
+                          delay: 0.25 + index * 0.05,
+                          duration: 0.35,
+                        }}
                       >
-                        <div>
-                          {/* <div className="name">{item.name}</div> */}
+                        <Link
+                          href={item?.link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className={`li-${
+                            index + 1
+                          } hover:text-primary hover:-translate-y-0.5 transition-all duration-200 block`}
+                        >
                           <Icon className="ico" size={30} />
-                        </div>
-                      </Link>
+                        </Link>
+                      </motion.div>
                     );
                   })}
                 </div>
-                <a
-                  className="w-full p-0.5 rounded-full bg-muted text-text border border-border flex justify-between items-center group hover:text-primary hover:border-primary/30 transition-all duration-300"
-                  href="https://wa.me/+8801620557840"
+
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.95 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ delay: 0.45, duration: 0.35 }}
                 >
-                  <p className="text-lg pl-3 font-rajdhani">Contact me</p>
-                  <button className="p-2 bg-foreground text-background rounded-full cursor-pointer  group-hover:text-primary transition-all duration-300">
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      width={24}
-                      height={24}
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      color="currentColor"
-                      className=""
-                      strokeWidth="1.5"
-                      stroke="currentColor"
+                  <a
+                    className="w-full p-0.5 rounded-full bg-muted text-text border border-border flex justify-between items-center group hover:text-primary hover:border-primary/30 transition-all duration-300"
+                    href="mailto:borhaninfos@gmail.com"
+                  >
+                    <p className="text-base sm:text-lg pl-3 font-rajdhani">
+                      {t.info.contactMe}
+                    </p>
+                    <button
+                      type="button"
+                      className="p-2 bg-foreground text-background rounded-full cursor-pointer group-hover:text-primary transition-all duration-300"
                     >
-                      <path
-                        d="M16.5 7.5L6 18"
-                        stroke="currentColor"
-                        strokeLinecap="round"
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width={24}
+                        height={24}
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        color="currentColor"
                         strokeWidth="1.5"
-                      />
-                      <path
-                        d="M8 6.18791C8 6.18791 16.0479 5.50949 17.2692 6.73079C18.4906 7.95209 17.812 16 17.812 16"
                         stroke="currentColor"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth="1.5"
-                      />
-                    </svg>
-                  </button>
-                </a>
+                      >
+                        <path
+                          d="M16.5 7.5L6 18"
+                          stroke="currentColor"
+                          strokeLinecap="round"
+                          strokeWidth="1.5"
+                        />
+                        <path
+                          d="M8 6.18791C8 6.18791 16.0479 5.50949 17.2692 6.73079C18.4906 7.95209 17.812 16 17.812 16"
+                          stroke="currentColor"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth="1.5"
+                        />
+                      </svg>
+                    </button>
+                  </a>
+                </motion.div>
               </div>
             </div>
-          </div>
-          <div className="w-auto border-y border-border my-10 px-10">
+          </motion.div>
+
+          {/* Greeting and Bio Box */}
+          <motion.div
+            initial={{ opacity: 0, x: 20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.5, delay: 0.1, ease: "easeOut" }}
+            className="w-auto border-y border-border my-10 px-10 flex-1"
+          >
             <div className="w-auto h-[calc(100%+5rem)] border-x border-border -mt-10 -mb-10 py-10 ">
               <div className="px-2 space-y-2.5">
                 <div>
-                  <h1 className="text-[2rem] md:text-[2.6rem] leading-11  font-semibold">
-                    Hello👋 <br />
-                    <div className="flex gap-2 select-none cursor-text">
-                      I'm{" "}
-                      <div className="overflow-hidden text-4xl font-bold text-[2rem]! md:text-[2.6rem]! leading-11! font-semibold!">
-                        <span className="font-mono">B</span>
-                        <span className="font-mono">O</span>
-                        <span className="font-mono">R</span>
-                        <span className="font-mono">H</span>
-                        <span className="font-mono">A</span>
-                        <span className="font-mono">N</span>
-                      </div>{" "}
+                  <h1 className="text-[2rem] md:text-[2.6rem] leading-11 font-semibold">
+                    {t.info.hello} <br />
+                    <div className="flex gap-2 select-none cursor-text items-center">
+                      <span>{t.info.im}</span>
+                      <div className="overflow-hidden text-3xl sm:text-4xl font-bold leading-tight">
+                        {language === "bn" ? (
+                          <span className="font-semibold text-primary">
+                            বোরহান উদ্দিন
+                          </span>
+                        ) : (
+                          <span className="tracking-wide">
+                            <span className="font-mono">B</span>
+                            <span className="font-mono">O</span>
+                            <span className="font-mono">R</span>
+                            <span className="font-mono">H</span>
+                            <span className="font-mono">A</span>
+                            <span className="font-mono">N</span>
+                          </span>
+                        )}
+                      </div>
                     </div>
-                    Front End Developer
+                    <span className="text-xl sm:text-2xl text-secondary font-medium">
+                      {t.info.role}
+                    </span>
                   </h1>
                 </div>
-                <p className="w-full leading-7 mt-8 text-justify">
-                  Aspiring Front-End Developer specializing in React.js and
-                  Next.js, passionate about building clean, efficient, and
-                  user-centered web applications. Experienced in responsive
-                  design, component-based architecture, and cross-browser
-                  compatibility, with additional backend development knowledge.
-                  Skilled at optimizing websites for speed and SEO to deliver
-                  better user experiences. 🚀
+                <p className="w-full leading-7 mt-6 text-justify text-secondary">
+                  {t.info.bio}
                 </p>
               </div>
             </div>
-          </div>
+          </motion.div>
         </div>
       </SingleBlockSection>
     </div>

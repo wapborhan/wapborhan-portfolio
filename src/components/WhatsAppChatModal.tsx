@@ -4,45 +4,12 @@ import { FC, useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FaWhatsapp, FaXmark, FaPaperPlane } from "react-icons/fa6";
 import Image from "next/image";
+import { useLanguage } from "@/context/LanguageContext";
 
 interface WhatsAppChatModalProps {
   isOpen: boolean;
   onClose: () => void;
 }
-
-interface QuickQuestion {
-  id: string;
-  label: string;
-  text: string;
-}
-
-const quickQuestions: QuickQuestion[] = [
-  {
-    id: "project",
-    label: "💼 Discuss a new website project",
-    text: "Hi Borhan! I would like to discuss a new website project with you.",
-  },
-  {
-    id: "speed",
-    label: "⚡ Speed optimization & bug fixes",
-    text: "Hi Borhan! I need assistance with website speed optimization and bug fixes.",
-  },
-  {
-    id: "hire",
-    label: "🤝 Available for freelance / contract work?",
-    text: "Hi Borhan! Are you currently available for freelance or contract work?",
-  },
-  {
-    id: "pricing",
-    label: "💰 Services & pricing inquiries",
-    text: "Hi Borhan! I'd like to learn more about your services and pricing.",
-  },
-  {
-    id: "say-hi",
-    label: "💬 Just saying hello & connecting",
-    text: "Hi Borhan! Just stopping by to say hello and connect.",
-  },
-];
 
 const PHONE_NUMBER = "8801620557840";
 
@@ -58,6 +25,7 @@ const WhatsAppChatModal: FC<WhatsAppChatModalProps> = ({
   isOpen,
   onClose,
 }) => {
+  const { t, language } = useLanguage();
   const [customMessage, setCustomMessage] = useState("");
   const modalRef = useRef<HTMLDivElement>(null);
 
@@ -83,7 +51,6 @@ const WhatsAppChatModal: FC<WhatsAppChatModalProps> = ({
         onClose();
       }
     };
-    // Delay slightly to prevent immediate close on trigger click
     const timer = setTimeout(() => {
       window.addEventListener("click", handleClickOutside);
     }, 100);
@@ -100,7 +67,11 @@ const WhatsAppChatModal: FC<WhatsAppChatModalProps> = ({
 
   const handleSendMessage = (e?: React.FormEvent) => {
     if (e) e.preventDefault();
-    const text = customMessage.trim() || "Hi Borhan! Reaching out from your portfolio.";
+    const fallbackText =
+      language === "bn"
+        ? "হ্যালো বোরহান! আপনার পোর্টফোলিও থেকে যোগাযোগ করছি।"
+        : "Hi Borhan! Reaching out from your portfolio.";
+    const text = customMessage.trim() || fallbackText;
     openWhatsApp(text);
     setCustomMessage("");
   };
@@ -138,11 +109,11 @@ const WhatsAppChatModal: FC<WhatsAppChatModalProps> = ({
 
               <div>
                 <h4 className="font-semibold text-sm leading-tight text-white flex items-center gap-1.5">
-                  Borhan Uddin
+                  {t.whatsAppModal.name}
                   <FaWhatsapp className="text-[#25D366]" size={14} />
                 </h4>
                 <p className="text-[11px] text-white/80 leading-tight mt-0.5">
-                  Typically replies within an hour
+                  {t.whatsAppModal.subtext}
                 </p>
               </div>
             </div>
@@ -161,7 +132,7 @@ const WhatsAppChatModal: FC<WhatsAppChatModalProps> = ({
             {/* Timestamp tag */}
             <div className="text-center">
               <span className="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full bg-muted text-secondary border border-border">
-                Instant Chat
+                {t.whatsAppModal.instantChat}
               </span>
             </div>
 
@@ -169,11 +140,10 @@ const WhatsAppChatModal: FC<WhatsAppChatModalProps> = ({
             <div className="flex gap-2 items-start">
               <div className="bg-muted text-foreground border border-border rounded-2xl rounded-tl-xs p-3 text-xs md:text-sm leading-relaxed shadow-xs max-w-[88%]">
                 <p className="font-medium text-foreground mb-1">
-                  Hi there! 👋 Welcome.
+                  {t.whatsAppModal.welcomeTitle}
                 </p>
                 <p className="text-secondary text-xs leading-normal">
-                  How can I help you today? Choose a question below or write your
-                  own message to chat on WhatsApp directly:
+                  {t.whatsAppModal.welcomeSub}
                 </p>
               </div>
             </div>
@@ -181,9 +151,9 @@ const WhatsAppChatModal: FC<WhatsAppChatModalProps> = ({
             {/* Quick Question List */}
             <div className="space-y-1.5 pt-1">
               <p className="text-[11px] font-medium text-secondary uppercase tracking-wider px-1">
-                Frequent Questions:
+                {t.whatsAppModal.frequentQuestions}
               </p>
-              {quickQuestions.map((q) => (
+              {t.whatsAppModal.questions.map((q) => (
                 <button
                   key={q.id}
                   onClick={() => handleSelectQuestion(q.text)}
@@ -210,7 +180,7 @@ const WhatsAppChatModal: FC<WhatsAppChatModalProps> = ({
               type="text"
               value={customMessage}
               onChange={(e) => setCustomMessage(e.target.value)}
-              placeholder="Type your message..."
+              placeholder={t.whatsAppModal.placeholder}
               className="flex-1 text-xs md:text-sm bg-muted text-foreground placeholder:text-secondary/70 border border-border focus:border-primary px-3.5 py-2 rounded-full outline-hidden transition-colors"
             />
             <button

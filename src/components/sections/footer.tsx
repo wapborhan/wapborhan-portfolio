@@ -14,6 +14,7 @@ import {
 } from "react-icons/fa6";
 import BlockSection from "../block/BlockSection";
 import SectionHeader from "../block/SectionHeader";
+import { useLanguage } from "@/context/LanguageContext";
 
 interface SocialItem {
   id: string;
@@ -21,7 +22,7 @@ interface SocialItem {
   handle: string;
   link: string;
   icon: React.ComponentType<{ size?: number; className?: string }>;
-  actionText: string;
+  actionKey: "email" | "whatsapp" | "linkedin" | "github" | "twitter" | "facebook";
   isWhatsApp?: boolean;
 }
 
@@ -32,7 +33,7 @@ const socialLinks: SocialItem[] = [
     handle: "borhaninfos@gmail.com",
     link: "mailto:borhaninfos@gmail.com",
     icon: FaEnvelope,
-    actionText: "Send an Email",
+    actionKey: "email",
   },
   {
     id: "02",
@@ -40,7 +41,7 @@ const socialLinks: SocialItem[] = [
     handle: "+880 1620-557840",
     link: "#whatsapp-chat",
     icon: FaWhatsapp,
-    actionText: "Open WhatsApp Chat",
+    actionKey: "whatsapp",
     isWhatsApp: true,
   },
   {
@@ -49,7 +50,7 @@ const socialLinks: SocialItem[] = [
     handle: "linkedin.com/in/wapborhan",
     link: "https://www.linkedin.com/in/wapborhan",
     icon: FaLinkedinIn,
-    actionText: "Connect on LinkedIn",
+    actionKey: "linkedin",
   },
   {
     id: "04",
@@ -57,7 +58,7 @@ const socialLinks: SocialItem[] = [
     handle: "github.com/wapborhan",
     link: "https://github.com/wapborhan",
     icon: FaGithub,
-    actionText: "Follow on GitHub",
+    actionKey: "github",
   },
   {
     id: "05",
@@ -65,7 +66,7 @@ const socialLinks: SocialItem[] = [
     handle: "@wapborhan",
     link: "https://twitter.com/wapborhan",
     icon: FaXTwitter,
-    actionText: "Follow on X",
+    actionKey: "twitter",
   },
   {
     id: "06",
@@ -73,11 +74,13 @@ const socialLinks: SocialItem[] = [
     handle: "borhaninfos",
     link: "https://www.facebook.com/borhaninfos",
     icon: FaFacebookF,
-    actionText: "Connect on Facebook",
+    actionKey: "facebook",
   },
 ];
 
 const Footer: FC = () => {
+  const { t } = useLanguage();
+
   const handleSocialClick = (
     e: React.MouseEvent<HTMLAnchorElement>,
     item: SocialItem
@@ -94,19 +97,22 @@ const Footer: FC = () => {
   return (
     <>
       <div id="contact"></div>
-      <SectionHeader title="Let's Connect" />
+      <SectionHeader title={t.footer.sectionTitle} />
 
       <BlockSection>
         <div className="w-full">
           {/* Welcoming Message Header */}
-          <div className="border-b border-border p-6 md:p-8 text-center bg-surface/20">
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.45, ease: "easeOut" }}
+            className="border-b border-border p-6 md:p-8 text-center bg-surface/20"
+          >
             <p className="text-secondary text-sm md:text-base max-w-2xl mx-auto leading-relaxed">
-              Got a question, project proposal, or want to collaborate?
-              <br className="hidden sm:inline" /> Feel free to reach out across
-              any of these channels — I'm always open to meaningful
-              conversations.
+              {t.footer.welcomeMessage}
             </p>
-          </div>
+          </motion.div>
 
           {/* Social / Contact Grid */}
           <div className="grid grid-cols-1 md:grid-cols-3">
@@ -115,6 +121,8 @@ const Footer: FC = () => {
               const isLastMobile = index === socialLinks.length - 1;
               const isRightCol = index % 3 === 2;
               const isBottomRow = index >= 3;
+              const badgeNumber = item.id;
+              const actionText = t.footer.actions[item.actionKey];
 
               return (
                 <motion.a
@@ -148,9 +156,9 @@ const Footer: FC = () => {
                     {/* Badge & Icon header */}
                     <div className="flex items-center justify-between gap-3 mb-4">
                       <span className="font-mono text-xs font-semibold px-2.5 py-0.5 rounded-full bg-muted border border-border text-primary inline-flex items-center gap-1.5 tracking-wider">
-                        <span>{item.id}</span>
+                        <span>{badgeNumber}</span>
                         <span className="text-[10px] text-secondary font-sans uppercase tracking-wider">
-                          Social
+                          {t.footer.socialBadge}
                         </span>
                       </span>
 
@@ -182,7 +190,7 @@ const Footer: FC = () => {
                       {item.isWhatsApp && (
                         <FaComments size={12} className="text-[#25D366]" />
                       )}
-                      <span>{item.actionText}</span>
+                      <span>{actionText}</span>
                     </span>
                     <FaArrowUpRightFromSquare
                       size={11}
@@ -196,9 +204,15 @@ const Footer: FC = () => {
         </div>
       </BlockSection>
 
-      <footer className="px-4 py-6 border-y border-border text-center text-secondary text-sm">
-        © {new Date().getFullYear()} Borhan Uddin. All rights reserved.
-      </footer>
+      <motion.footer
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.4 }}
+        className="px-4 py-6 border-y border-border text-center text-secondary text-sm"
+      >
+        © {new Date().getFullYear()} {t.footer.copyright}
+      </motion.footer>
     </>
   );
 };

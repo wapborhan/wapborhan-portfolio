@@ -8,6 +8,7 @@ import React, {
   ReactNode,
 } from "react";
 
+export type ThemeMode = "light" | "dark" | "system";
 export type Theme = "light" | "dark";
 
 export type ColorPreference =
@@ -35,7 +36,8 @@ export const COLOR_OPTIONS: ColorOption[] = [
 
 interface ThemeContextType {
   theme: Theme;
-  setTheme: (theme: Theme) => void;
+  themeMode: ThemeMode;
+  setTheme: (theme: ThemeMode) => void;
   color: ColorPreference;
   setColor: (color: ColorPreference) => void;
   colors: ColorOption[];
@@ -47,6 +49,7 @@ interface ThemeProviderProps {
 
 const defaultContextValue: ThemeContextType = {
   theme: "light",
+  themeMode: "light",
   setTheme: () => {},
   color: "sea-green",
   setColor: () => {},
@@ -61,53 +64,112 @@ export const useTheme = () => {
 };
 
 export const ThemeProvider: React.FC<ThemeProviderProps> = ({ children }) => {
-  const [theme, setTheme] = useState<Theme>("light");
+  const [themeMode, setThemeModeState] = useState<ThemeMode>("light");
+  const [resolvedTheme, setResolvedTheme] = useState<Theme>("light");
   const [color, setColor] = useState<ColorPreference>("sea-green");
   const [mounted, setMounted] = useState(false);
 
-  // On mount, restore saved theme and color preference
-  useEffect(() => {
-    const storedTheme = localStorage.getItem("theme") as Theme;
-    if (storedTheme === "dark" || storedTheme === "light") {
-      setTheme(storedTheme);
-    } else if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
-      setTheme("dark");
-    } else {
-      setTheme("light");
+  // Helper to determine system theme
+  const getSystemTheme = (): Theme => {
+    if (typeof window !== "undefined" && window.matchMedia) {
+      return window.matchMedia("(prefers-color-scheme: dark)").matches
+        ? "dark"
+        : "light";
     }
+    return "light";
+  };
 
-    const storedColor = localStorage.getItem("color-preference") as ColorPreference;
-    if (
-      storedColor &&
-      COLOR_OPTIONS.some((option) => option.id === storedColor)
-    ) {
-      setColor(storedColor);
+  // On mount, restore saved theme mode and color preference
+  useEffect(() => {
+    try {
+      const storedMode =
+        (localStorage.getItem("theme-mode") as ThemeMode) ||
+        (localStorage.getItem("theme") as ThemeMode);
+
+      const initialMode: ThemeMode =
+        storedMode === "system" || storedMode === "dark" || storedMode === "light"
+          ? storedMode
+          : "system";
+
+      setThemeModeState(initialMode);
+      const resolved =
+        initialMode === "system" ? getSystemTheme() : initialMode;
+      setResolvedTheme(resolved);
+
+      const storedColor = localStorage.getItem(
+        "color-preference"
+      ) as ColorPreference;
+      if (
+        storedColor &&
+        COLOR_OPTIONS.some((option) => option.id === storedColor)
+      ) {
+        setColor(storedColor);
+      }
+    } catch {
+      // Ignore localStorage errors
     }
 
     setMounted(true);
   }, []);
 
-  // Update theme attributes on document root
+  // Listen to OS theme changes if themeMode === "system"
+  useEffect(() => {
+    if (!mounted || themeMode !== "system") return;
+
+    const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
+    const handleChange = (e: MediaQueryListEvent) => {
+      setResolvedTheme(e.matches ? "dark" : "light");
+    };
+
+    mediaQuery.addEventListener("change", handleChange);
+    return () => mediaQuery.removeEventListener("change", handleChange);
+  }, [themeMode, mounted]);
+
+  // Set theme mode (light, dark, system)
+  const setTheme = (mode: ThemeMode) => {
+    setThemeModeState(mode);
+    const resolved = mode === "system" ? getSystemTheme() : mode;
+    setResolvedTheme(resolved);
+
+    try {
+      localStorage.setItem("theme-mode", mode);
+      localStorage.setItem("theme", resolved);
+    } catch {
+      // Ignore
+    }
+  };
+
+  // Update theme attributes on document root whenever resolvedTheme changes
   useEffect(() => {
     if (!mounted) return;
-    localStorage.setItem("theme", theme);
     const root = document.documentElement;
-    root.setAttribute("data-theme", theme);
-    root.setAttribute("class", theme);
-    root.style.colorScheme = theme;
-  }, [theme, mounted]);
+    root.setAttribute("data-theme", resolvedTheme);
+    root.setAttribute("class", resolvedTheme);
+    root.style.colorScheme = resolvedTheme;
+  }, [resolvedTheme, mounted]);
 
   // Update color preference attribute on document root
   useEffect(() => {
     if (!mounted) return;
-    localStorage.setItem("color-preference", color);
+    try {
+      localStorage.setItem("color-preference", color);
+    } catch {
+      // Ignore
+    }
     const root = document.documentElement;
     root.setAttribute("data-color", color);
   }, [color, mounted]);
 
   return (
     <ThemeContext.Provider
-      value={{ theme, setTheme, color, setColor, colors: COLOR_OPTIONS }}
+      value={{
+        theme: resolvedTheme,
+        themeMode,
+        setTheme,
+        color,
+        setColor,
+        colors: COLOR_OPTIONS,
+      }}
     >
       {children}
     </ThemeContext.Provider>
