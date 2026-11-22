@@ -20,7 +20,13 @@ interface SocialItem {
   handle: string;
   link: string;
   icon: React.ComponentType<{ size?: number; className?: string }>;
-  actionKey: "email" | "whatsapp" | "linkedin" | "github" | "twitter" | "facebook";
+  actionKey:
+    | "email"
+    | "whatsapp"
+    | "linkedin"
+    | "github"
+    | "twitter"
+    | "facebook";
   isWhatsApp?: boolean;
 }
 
@@ -70,7 +76,7 @@ const socialLinks: SocialItem[] = [
     id: "06",
     name: "Facebook",
     handle: "borhaninfos",
-    link: "https://www.facebook.com/borhaninfos",
+    link: "https://www.facebook.com/wapborhan",
     icon: FacebookIcon,
     actionKey: "facebook",
   },
@@ -81,7 +87,7 @@ const Footer: FC = () => {
 
   const handleSocialClick = (
     e: React.MouseEvent<HTMLAnchorElement>,
-    item: SocialItem
+    item: SocialItem,
   ) => {
     if (item.isWhatsApp) {
       e.preventDefault();
