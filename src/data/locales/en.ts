@@ -139,6 +139,9 @@ export const en = {
     underDevelopment: "Under Development",
     viewProject: "View Project",
     livePreview: "Live Preview",
+    sourceCode: "Source Code",
+    frontendCode: "Frontend",
+    backendCode: "Backend",
   },
   footer: {
     sectionTitle: "Let's Connect",

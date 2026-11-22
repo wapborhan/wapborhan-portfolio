@@ -140,7 +140,10 @@ export const bn: TranslationSchema = {
     sectionTitle: "আমার তৈরি প্রজেক্টসমূহ",
     underDevelopment: "চলমান প্রজেক্ট",
     viewProject: "প্রজেক্ট দেখুন",
-    livePreview: "লাইভ প্রিভিউ",
+    livePreview: "লাইভ ডেমো",
+    sourceCode: "সোর্স কোড",
+    frontendCode: "ফ্রন্ট-এন্ড",
+    backendCode: "ব্যাক-এন্ড",
   },
   footer: {
     sectionTitle: "আসুন যোগাযোগ করি",

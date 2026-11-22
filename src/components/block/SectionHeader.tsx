@@ -14,7 +14,7 @@ function SectionHeader({ title }: Props) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.6 }}
           transition={{ duration: 0.35, ease: "easeOut" }}
-          className="text-lg font-medium tracking-tight text-foreground"
+          className="text-xl font-bold text-primary tracking-tight "
         >
           {title}
         </motion.h1>

@@ -16,7 +16,7 @@ const Project = () => {
       <div id="projects"></div>
       <SectionHeader title={t.projects.sectionTitle} />
       <SingleBlockSection>
-        <div className="w-full grid md:grid-cols-2 grid-cols-1 md:gap-5 gap-0">
+        <div className="w-full grid md:grid-cols-2 grid-cols-1 gap-5 md:gap-6 p-2 md:p-4 items-stretch">
           {projects.map((project, index) => (
             <ProjectCard key={project.id} project={project} index={index} />
           ))}

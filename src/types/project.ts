@@ -5,4 +5,8 @@ export type ProjectType = {
   url: string;
   tags: string[];
   underDevelopment?: boolean;
+  frontendUrl?: string;
+  backendUrl?: string;
+  githubUrl?: string;
+  filters?: string | string[];
 };

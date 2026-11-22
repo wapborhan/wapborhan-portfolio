@@ -1,6 +1,6 @@
-type Props = { children: any };
+type Props = { children: any; className?: string };
 
-function CardBlockSection({ children }: Props) {
+function CardBlockSection({ children, className = "" }: Props) {
   return (
     <div className="mt-4 md:mt-0 group/card h-full">
       <div className="w-full md:max-w-6xl mx-auto h-full">
