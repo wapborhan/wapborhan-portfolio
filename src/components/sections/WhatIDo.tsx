@@ -12,6 +12,19 @@ const stepIcons = [MessageSquare, Layers, Rocket];
 const WhatIDo: FC = () => {
   const { t } = useLanguage();
 
+  const getBGClasses = (index: number) => {
+    switch (index) {
+      case 0:
+        return "bg-surface/80";
+      case 1:
+        return "bg-surface/50";
+      case 2:
+        return "bg-surface/80 ";
+      default:
+        return "";
+    }
+  };
+
   return (
     <>
       <div id="what-i-do"></div>
@@ -34,7 +47,7 @@ const WhatIDo: FC = () => {
                     duration: 0.45,
                     ease: "easeOut",
                   }}
-                  className="p-6 md:p-8 flex flex-col justify-between group hover:bg-surface/30 transition-all duration-300 relative overflow-hidden"
+                  className={`p-6 md:p-8 flex flex-col justify-between group hover:bg-surface/30 transition-all duration-300 relative overflow-hidden ${getBGClasses(index)}`}
                 >
                   {/* Subtle top indicator bar on hover */}
                   <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-primary/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />

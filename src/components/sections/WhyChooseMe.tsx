@@ -74,8 +74,8 @@ const WhyChooseMe: FC = () => {
                     ease: "easeOut",
                   }}
                   className={`p-6 md:p-8 flex flex-col justify-between group hover:bg-surface/30 transition-all duration-300 relative overflow-hidden ${getBorderClasses(
-                    index
-                  )}`}
+                    index,
+                  )} ${index % 2 === 0 ? "bg-surface/80" : "bg-surface/50"}`}
                 >
                   {/* Subtle top indicator bar on hover */}
                   <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-primary/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />

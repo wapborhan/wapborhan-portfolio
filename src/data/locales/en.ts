@@ -12,33 +12,19 @@ export const en = {
   info: {
     hello: "Hello👋",
     im: "I'm",
-    role: "Front End Developer",
-    bio: "Aspiring Front-End Developer specializing in React.js and Next.js, passionate about building clean, efficient, and user-centered web applications. Experienced in responsive design, component-based architecture, and cross-browser compatibility, with additional backend development knowledge. Skilled at optimizing websites for speed and SEO to deliver better user experiences. 🚀",
+    role: "Frontend & MERN Stack Developer",
+    bio: "Passionate Frontend & MERN Stack Developer from Kushtia, Bangladesh, specializing in modern, responsive web applications with React.js, Next.js, and Tailwind CSS. Skilled across MongoDB, Express.js, Node.js, RESTful APIs, and authentication systems — turning creative ideas into clean, scalable digital solutions. 🚀",
     contactMe: "Contact me",
     goToCV: "Go to CV",
   },
   about: {
     sectionTitle: "About Me",
     tagline:
-      "Aspiring Front-End Developer, React.js & Next.js Specialist, Passionate about Building User-Centered Web Applications",
-    p1: "I am a Front-End Developer with a passion for building clean, efficient, and user-friendly web applications. While specializing in frontend development, I also have solid experience in backend development, I’ve worked on several projects ranging from small business websites to dynamic web apps. I’m skilled in responsive design, component-based architecture, and ensuring cross-browser compatibility.",
-    p2: "My experience with Next.js allows me to optimize sites for speed and SEO, delivering better user experiences.",
-    workWith: "I mostly work with",
-    alsoWorkedWith: "I also got chance to work with",
-    whatIDoHeading: "💼 What I Do",
-    whatIDoP1:
-      "I specialize in building high-quality, scalable, and responsive web applications using modern frameworks and design systems. My work ranges from developing AI-powered tools to designing interactive interfaces that make digital experiences more human.",
-    crafelyHeading: "At Crafely, I’ve:",
-    crafelyList: [
-      "Developed a WooCommerce-based Multivendor POS system with a smooth, adaptive UI.",
-      "Built an AI Form Builder that automates workflows and reduces manual effort.",
-      "Contributed to an AI-powered Presentation Maker for dynamic content generation.",
-      "Created AI prompt tools that streamline team productivity.",
-    ],
-    processText:
-      "My process always centers around clarity, performance, and user experience — blending functionality with elegant design.",
-    techStacksHeading: "⚙️ Tech Stacks",
-    techStacksIntro: "Here’s what I love working with:",
+      "Hi, I'm Borhan Uddin, a passionate Frontend Developer and MERN Stack Developer from Kushtia, Bangladesh. I specialize in building modern, responsive, and user-friendly web applications with a strong focus on React.js and Next.js.",
+    p1: "I enjoy transforming ideas into meaningful digital experiences by combining creative design, clean code, and modern web technologies. My development expertise extends across the MERN stack, including MongoDB, Express.js, React.js, and Node.js, allowing me to build both interactive user interfaces and functional backend systems.",
+    p2: "I work with technologies like JavaScript, React.js, Next.js, Tailwind CSS, Bootstrap, and MongoDB to develop scalable, efficient, and visually appealing web applications. I also have experience implementing authentication systems, developing RESTful APIs, managing databases, and deploying applications using modern hosting platforms.",
+    p3: "Beyond writing code, I care about creating seamless user experiences, maintaining clean and structured code, and solving real-world problems through technology. I'm always eager to explore new technologies, learn continuously, and improve my development skills.",
+    goal: "My goal is to turn creative ideas into impactful digital solutions that make a difference.",
   },
   whatIDo: {
     sectionTitle: "What I Do",

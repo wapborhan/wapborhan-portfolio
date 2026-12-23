@@ -6,7 +6,7 @@ type Props = { title: string };
 
 function SectionHeader({ title }: Props) {
   return (
-    <div className="w-full border-y border-border px-4 md:px-0">
+    <div className="w-full border-y border-border px-4 md:px-0 bg-surface/80">
       <div className="w-full md:max-w-6xl mx-auto border-x border-border flex justify-center items-center py-4 px-14 overflow-hidden">
         <motion.h1
           key={title}

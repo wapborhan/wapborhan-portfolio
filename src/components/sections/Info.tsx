@@ -24,7 +24,7 @@ function Info({}: Props) {
             className="w-auto border-y border-border lg:my-10 my-4 lg:px-10 px-4"
           >
             <div className="w-auto h-[calc(100%+5rem)] border-x border-border lg:-mt-10 -mt-4 lg:-mb-10 -mb-4 lg:py-10 py-4 md:w-60! md:-mr-10">
-              <div className="w-full aspect-square overflow-hidden relative group">
+              <div className="w-full aspect-square overflow-hidden relative group bg-surface/80">
                 <img
                   alt="WB"
                   className="w-full h-full object-cover group-hover:scale-105 transition-all duration-300 opacity-95"
@@ -111,7 +111,7 @@ function Info({}: Props) {
             className="w-auto border-y border-border lg:my-10 my-4 lg:px-10 px-4 flex-1 lg:mt-10 mt-10 lg:ms-5 ms-0"
           >
             <div className="w-auto h-[calc(100%+5rem)] border-x border-border lg:-mt-10 -mt-4 lg:-mb-10 -mb-4 lg:py-10 py-4 ">
-              <div className="px-2 space-y-2.5">
+              <div className="px-2 lg:px-8 py-2 lg:py-8 space-y-2.5 bg-surface/80 h-full">
                 <div>
                   <h1 className="text-[2rem] md:text-[2.6rem] leading-11 font-semibold">
                     {t.info.hello} <br />
