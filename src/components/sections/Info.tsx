@@ -15,7 +15,7 @@ function Info({}: Props) {
   return (
     <div id="home">
       <SingleBlockSection>
-        <div className="md:flex space-y-4 md:space-y-0 w-full pt-20 md:pt-[5.9rem] ">
+        <div className="md:flex space-y-4 md:space-y-0 w-full pt-2 md:pt-[5.9rem]">
           {/* Avatar and Socials Box */}
           <motion.div
             initial={{ opacity: 0, x: -20 }}

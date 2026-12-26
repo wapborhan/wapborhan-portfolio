@@ -6,7 +6,7 @@ export const bn: TranslationSchema = {
     about: "পরিচিতি",
     whatIDo: "আমি যা করি",
     skills: "স্কিলস",
-    whyChooseMe: "কেন আমাকে বেছে নেবেন",
+    whyChooseMe: "কেন আমাকে",
     projects: "প্রজেক্টসমূহ",
     contact: "যোগাযোগ",
     cv: "সিভি",

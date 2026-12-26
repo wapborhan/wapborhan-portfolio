@@ -4,7 +4,7 @@ export const en = {
     about: "About",
     whatIDo: "What I Do",
     skills: "Skills",
-    whyChooseMe: "Why Choose Me",
+    whyChooseMe: "Why Me",
     projects: "Projects",
     contact: "Contact",
     cv: "CV",

@@ -1,0 +1,28 @@
+.symbiote-dock {
+  padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+}
+
+.symbiote-bar {
+  height: 68px;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.16), inset 0 1px 0 color-mix(in srgb, var(--foreground) 8%, transparent);
+}
+
+.symbiote-link {
+  color: var(--secondary);
+  transition: color 0.12s;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.symbiote-link[data-covered] {
+  color: #ffffff;
+}
+
+.symbiote-link:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}

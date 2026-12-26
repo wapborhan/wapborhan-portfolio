@@ -1,190 +1,378 @@
 "use client";
 
+import { useEffect, useId, useRef, useState } from "react";
 import ThemeSwitcher from "@/components/ThemeSwitcher";
-import ColorPreferenceSwitcher from "@/components/ColorPreferenceSwitcher";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import { useLanguage } from "@/context/LanguageContext";
-import Link from "next/link";
 import { motion } from "framer-motion";
+import {
+  Home,
+  User,
+  Briefcase,
+  Code2,
+  Award,
+  FolderKanban,
+  Mail,
+} from "lucide-react";
 
-type Props = {};
+type NavKey =
+  | "home"
+  | "about"
+  | "whatIDo"
+  | "skills"
+  | "whyChooseMe"
+  | "projects"
+  | "contact";
 
-function NavBar({}: Props) {
-  const { t } = useLanguage();
+interface NavItem {
+  id: string;
+  key: NavKey;
+  icon: React.ComponentType<{
+    size?: number;
+    strokeWidth?: number;
+    className?: string;
+  }>;
+}
+
+const navItems: NavItem[] = [
+  { id: "home", key: "home", icon: Home },
+  { id: "about", key: "about", icon: User },
+  { id: "what-i-do", key: "whatIDo", icon: Briefcase },
+  { id: "skills", key: "skills", icon: Code2 },
+  { id: "why-choose-me", key: "whyChooseMe", icon: Award },
+  { id: "projects", key: "projects", icon: FolderKanban },
+  { id: "contact", key: "contact", icon: Mail },
+];
+
+const H = 40;
+const ARMS = 5;
+const DOTS = 14;
+const STRANDS = 3;
+const DROPS = 6;
+
+type Spring = { x: number; v: number };
+const step = (s: Spring, to: number, k: number, d: number, dt: number) => {
+  s.v += ((to - s.x) * k - s.v * d) * dt;
+  s.x += s.v * dt;
+};
+
+function NavBar() {
+  const { t, language } = useLanguage();
+  const [activeIndex, setActiveIndex] = useState<number>(0);
+  const filterId = `nav-goo-${useId().replace(/:/g, "")}`;
+
+  const links = useRef<(HTMLAnchorElement | null)[]>([]);
+  const dots = useRef<(SVGCircleElement | null)[]>([]);
+  const body = useRef<SVGEllipseElement>(null);
+  const target = useRef(activeIndex);
+  const hover = useRef<number | null>(null);
+
+  useEffect(() => {
+    target.current = activeIndex;
+  }, [activeIndex]);
+
+  // Track active section while scrolling
+  useEffect(() => {
+    const handleScroll = () => {
+      const scrollPosition = window.scrollY + 140;
+
+      for (let i = navItems.length - 1; i >= 0; i--) {
+        const el = document.getElementById(navItems[i].id);
+        if (el && el.offsetTop <= scrollPosition) {
+          setActiveIndex(i);
+          return;
+        }
+      }
+      setActiveIndex(0);
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    handleScroll();
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  // Symbiote liquid spring physics for desktop text tabs
+  useEffect(() => {
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const center = (i: number) => {
+      const a = links.current[i];
+      if (a) return a.offsetLeft + a.offsetWidth / 2;
+      return i * 70 + 30;
+    };
+    const halfWidth = (i: number) => {
+      const a = links.current[i];
+      if (a) return a.offsetWidth / 2 + 4;
+      return 32;
+    };
+
+    const head: Spring = { x: center(target.current), v: 0 };
+    const tail: Spring = { ...head };
+    const rxSpring: Spring = { x: halfWidth(target.current), v: 0 };
+    const reach: Spring = { x: 0, v: 0 };
+    const drops = Array.from({ length: DROPS }, () => ({ x: 0, y: 0, r: 0 }));
+    let aim = head.x;
+    let last = target.current;
+    let prev = performance.now();
+    let frame = 0;
+
+    const put = (n: number, x: number, y: number, r: number) => {
+      const c = dots.current[n];
+      c?.setAttribute("cx", `${x}`);
+      c?.setAttribute("cy", `${y}`);
+      c?.setAttribute("r", `${Math.max(0, r)}`);
+    };
+
+    const tick = (now: number) => {
+      const dt = Math.min((now - prev) / 1000, 0.032);
+      prev = now;
+      const time = now / 1000;
+      const goal = center(target.current);
+      const goalRx = halfWidth(target.current);
+
+      if (last !== target.current) {
+        drops.forEach((d) => {
+          d.x = head.x + (Math.random() - 0.5) * 45;
+          d.y = H / 2 + (Math.random() - 0.5) * 18;
+          d.r = 3 + Math.random() * 3.5;
+        });
+        last = target.current;
+      }
+
+      step(head, goal, 170, 21, dt);
+      step(tail, goal, 60, 14, dt);
+      step(rxSpring, goalRx, 150, 20, dt);
+      if (calm) {
+        head.x = tail.x = goal;
+        head.v = tail.v = 0;
+        rxSpring.x = goalRx;
+        rxSpring.v = 0;
+      }
+
+      const h = hover.current;
+      const reaching = !calm && h !== null && h !== target.current;
+      if (reaching) aim = center(h);
+      step(reach, reaching ? 1 : 0, 120, 16, dt);
+
+      const stretch = Math.min(Math.abs(head.x - tail.x) / 160, 1);
+      body.current?.setAttribute("cx", `${head.x}`);
+      body.current?.setAttribute(
+        "rx",
+        `${Math.max(18, rxSpring.x - stretch * 6 + Math.sin(time * 3) * 0.6)}`,
+      );
+      body.current?.setAttribute(
+        "ry",
+        `${17 - stretch * 6 + Math.cos(time * 2.4) * 0.6}`,
+      );
+
+      let n = 0;
+      const dir = Math.sign(aim - head.x) || 1;
+      for (let a = 0; a < ARMS; a++) {
+        const spread = a - (ARMS - 1) / 2;
+        const len = (aim - head.x) * reach.x * (1 - Math.abs(spread) * 0.12);
+        const idle =
+          dir *
+          (22 + Math.sin(time * 4 + a * 2) * 4) *
+          (calm ? 0 : 1 - reach.x);
+        for (let j = 0; j < DOTS; j++) {
+          const p = j / (DOTS - 1);
+          const wave = Math.sin(p * 7 - time * 7 + a * 1.7) * 3 * p;
+          put(
+            n++,
+            head.x + (len + idle) * p,
+            H / 2 + spread * 8 * Math.sin(p * Math.PI * 0.75) + wave,
+            4.5 - p * 2.2,
+          );
+        }
+      }
+
+      for (let s = 0; s < STRANDS; s++) {
+        for (let j = 0; j < DOTS; j++) {
+          const p = j / (DOTS - 1);
+          const bow = Math.sin(p * Math.PI);
+          put(
+            n++,
+            tail.x + (head.x - tail.x) * p,
+            H / 2 +
+              (s - 1) * 11 * bow * stretch +
+              Math.sin(p * 9 + time * 10 + s) * 2,
+            stretch < 0.04 ? 0 : 3 + (1 - bow) * 5.5 * stretch,
+          );
+        }
+      }
+
+      drops.forEach((d) => {
+        d.r *= Math.exp(-3 * dt);
+        d.x += (head.x - d.x) * 2 * dt;
+        put(n++, d.x, d.y, calm || d.r < 1.5 ? 0 : d.r);
+      });
+
+      links.current.forEach((a, i) => {
+        const threshold = halfWidth(i) * 0.85;
+        a?.toggleAttribute(
+          "data-covered",
+          Math.abs(center(i) - head.x) < threshold,
+        );
+      });
+
+      frame = requestAnimationFrame(tick);
+    };
+
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [language]);
+
+  const handleNavClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    id: string,
+    index: number,
+  ) => {
+    e.preventDefault();
+    hover.current = null;
+    setActiveIndex(index);
+
+    if (id === "home") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+
+    const targetEl = document.getElementById(id);
+    if (targetEl) {
+      const navOffset = 76;
+      const top =
+        targetEl.getBoundingClientRect().top + window.scrollY - navOffset;
+      window.scrollTo({ top, behavior: "smooth" });
+    }
+  };
+
+  const count = ARMS * DOTS + STRANDS * DOTS + DROPS;
 
   return (
-    <motion.nav
-      initial={{ opacity: 0, y: -20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.45, ease: "easeOut" }}
-      className="w-full border-y px-4 md:px-0 fixed z-20 transition-all duration-300 bg-surface/80 backdrop-blur-md top-4 border-border"
-    >
-      <div className="w-full md:max-w-6xl mx-auto border-x border-border flex justify-between items-center py-2 px-5 md:px-14">
-        <div className="flex gap-6 sm:gap-8 items-center">
-          <Link
-            className="relative py-2 hover:text-primary focus:text-primary transition-all duration-300 focus:before:opacity-0 before:content-[''] before:absolute before:left-1/2 before:transform before:-translate-x-1/2 before:bottom-1 before:w-2 before:h-px before:rounded-lg before:bg-primary/80 text-primary! before:opacity-0! group"
-            href="/"
-            title={t.nav.home}
-          >
+    <>
+      {/* Desktop / Tablet Top NavBar with Text Tabs (Hidden on mobile) */}
+      <motion.nav
+        initial={{ opacity: 0, y: -20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.45, ease: "easeOut" }}
+        className="hidden md:block w-full border-y fixed z-20 transition-all duration-300 bg-surface/80 backdrop-blur-md top-4 border-border print:hidden"
+      >
+        <div className="w-full md:max-w-6xl mx-auto border-x border-border flex justify-between items-center py-1.5 px-6 lg:px-12">
+          <div className="relative flex gap-1 lg:gap-2 items-center h-[40px]">
+            {/* Symbiote Liquid SVG Layer */}
             <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width={22}
-              height={22}
-              viewBox="0 0 24 24"
-              fill="none"
-              color="currentColor"
-              className=""
-              strokeWidth="1.3"
-              stroke="currentColor"
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 h-full w-full overflow-visible"
             >
-              <path
-                d="M3 11.9896V14.5C3 17.7998 3 19.4497 4.02513 20.4749C5.05025 21.5 6.70017 21.5 10 21.5H14C17.2998 21.5 18.9497 21.5 19.9749 20.4749C21 19.4497 21 17.7998 21 14.5V11.9896C21 10.3083 21 9.46773 20.6441 8.74005C20.2882 8.01237 19.6247 7.49628 18.2976 6.46411L16.2976 4.90855C14.2331 3.30285 13.2009 2.5 12 2.5C10.7991 2.5 9.76689 3.30285 7.70242 4.90855L5.70241 6.46411C4.37533 7.49628 3.71179 8.01237 3.3559 8.74005C3 9.46773 3 10.3083 3 11.9896Z"
-                stroke="currentColor"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="1.3"
-              ></path>
-              <path
-                d="M15.0002 17C14.2007 17.6224 13.1504 18 12.0002 18C10.8499 18 9.79971 17.6224 9.00018 17"
-                stroke="currentColor"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="1.3"
-              ></path>
+              <defs>
+                <filter
+                  id={filterId}
+                  filterUnits="userSpaceOnUse"
+                  x="-100"
+                  y="-30"
+                  width="1200"
+                  height="110"
+                  colorInterpolationFilters="sRGB"
+                >
+                  <feGaussianBlur in="SourceGraphic" stdDeviation="3" />
+                  <feColorMatrix
+                    values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9"
+                    result="goo"
+                  />
+                  <feGaussianBlur in="goo" stdDeviation="2.5" result="bump" />
+                  <feSpecularLighting
+                    in="bump"
+                    surfaceScale="5"
+                    specularConstant="1.0"
+                    specularExponent="28"
+                    lightingColor="#ffffff"
+                    result="light"
+                  >
+                    <feDistantLight azimuth="250" elevation="45" />
+                  </feSpecularLighting>
+                  <feComposite
+                    in="light"
+                    in2="goo"
+                    operator="in"
+                    result="shine"
+                  />
+                  <feDropShadow
+                    in="goo"
+                    dx="0"
+                    dy="2"
+                    stdDeviation="1.2"
+                    floodColor="#000000"
+                    floodOpacity="0.22"
+                    result="depth"
+                  />
+                  <feMerge>
+                    <feMergeNode in="depth" />
+                    <feMergeNode in="shine" />
+                  </feMerge>
+                </filter>
+              </defs>
+              <g filter={`url(#${filterId})`} fill="var(--primary)">
+                <ellipse ref={body} cy={H / 2} />
+                {Array.from({ length: count }, (_, i) => (
+                  <circle
+                    key={i}
+                    ref={(c) => {
+                      dots.current[i] = c;
+                    }}
+                  />
+                ))}
+              </g>
             </svg>
-            <span className="hidden group-hover:block text-xs px-1.5 py-0.5 border border-border bg-surface rounded-sm absolute top-12 left-1/2 transform -translate-x-1/2 whitespace-nowrap shadow-sm">
-              {t.nav.home}
-            </span>
-          </Link>
-          <Link
-            className="relative py-2 text-secondary hover:text-primary focus:text-primary transition-all duration-300 before:opacity-0 focus:before:opacity-0 before:content-[''] before:absolute before:left-1/2 before:transform before:-translate-x-1/2 before:bottom-1 before:w-2 before:h-px before:rounded-lg before:bg-primary/80 group"
-            href="#about"
-            title={t.nav.about}
-          >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width={22}
-              height={22}
-              viewBox="0 0 24 24"
-              fill="none"
-              color="currentColor"
-              className=""
-              strokeWidth="1.3"
-              stroke="currentColor"
-            >
-              <path
-                d="M18.5 20V17.9704C18.5 16.7281 17.9407 15.5099 16.8103 14.9946C15.4315 14.3661 13.7779 14 12 14C10.2221 14 8.5685 14.3661 7.18968 14.9946C6.05927 15.5099 5.5 16.7281 5.5 17.9704V20"
-                stroke="currentColor"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="1.3"
-              ></path>
-              <circle
-                cx={12}
-                cy={7.5}
-                r={3.5}
-                stroke="currentColor"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="1.3"
-              ></circle>
-            </svg>
-            <span className="hidden group-hover:block text-xs px-1.5 py-0.5 border border-border bg-surface rounded-sm absolute top-12 left-1/2 transform -translate-x-1/2 whitespace-nowrap shadow-sm">
-              {t.nav.about}
-            </span>
-          </Link>
-          <Link
-            className="relative py-2 text-secondary hover:text-primary focus:text-primary transition-all duration-300 before:opacity-0 focus:before:opacity-0 before:content-[''] before:absolute before:left-1/2 before:transform before:-translate-x-1/2 before:bottom-1 before:w-2 before:h-px before:rounded-lg before:bg-primary/80 group"
-            href="#projects"
-            title={t.nav.projects}
-          >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width={22}
-              height={22}
-              viewBox="0 0 24 24"
-              fill="none"
-              color="currentColor"
-              className=""
-              strokeWidth="1.3"
-              stroke="currentColor"
-            >
-              <path
-                d="M12.0027 21C7.2874 21 4.92973 21 3.46487 19.5355C2 18.0711 2 15.714 2 11V7.94427C2 6.1278 2 5.21956 2.38042 4.53806C2.6516 4.05227 3.05255 3.65142 3.53848 3.38032C4.22017 3 5.12865 3 6.94562 3C8.10969 3 8.69172 3 9.20122 3.19101C10.3645 3.62712 10.8442 4.68358 11.3691 5.73313L12.0027 7M8.00164 7H16.754C18.8613 7 19.9149 7 20.6718 7.50559C20.9995 7.72447 21.2808 8.00572 21.4997 8.33329C21.8937 8.92282 21.9808 9.69244 22 11"
-                stroke="currentColor"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="1.3"
-              ></path>
-              <path
-                d="M22 18V16.7426C22 16.1295 22 15.823 21.8858 15.5473C21.7716 15.2716 21.5549 15.0549 21.1213 14.6213L20.3787 13.8787C19.9451 13.4451 19.7284 13.2284 19.4527 13.1142C19.177 13 18.8705 13 18.2574 13C16.8431 13 15.8787 13 15.4393 13.4393C15 13.8787 15 14.5858 15 16V18C15 19.4142 15 20.1213 15.4393 20.5607C15.8787 21 16.5858 21 18 21H19C20.4142 21 21.1213 21 21.5607 20.5607C22 20.1213 22 19.4142 22 18Z"
-                stroke="currentColor"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="1.3"
-              ></path>
-            </svg>
-            <span className="hidden group-hover:block text-xs px-1.5 py-0.5 border border-border bg-surface rounded-sm absolute top-12 left-1/2 transform -translate-x-1/2 whitespace-nowrap shadow-sm">
-              {t.nav.projects}
-            </span>
-          </Link>
-          <Link
-            className="relative py-2 text-secondary hover:text-primary focus:text-primary transition-all duration-300 before:opacity-0 focus:before:opacity-0 before:content-[''] before:absolute before:left-1/2 before:transform before:-translate-x-1/2 before:bottom-1 before:w-2 before:h-px before:rounded-lg before:bg-primary/80 group"
-            href="#contact"
-            title={t.nav.contact}
-          >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width={22}
-              height={22}
-              viewBox="0 0 24 24"
-              fill="none"
-              color="currentColor"
-              className=""
-              strokeWidth="1.3"
-              stroke="currentColor"
-            >
-              <path
-                d="M2.5 7.5V13.5C2.5 17.2712 2.5 19.1569 3.67157 20.3284C4.84315 21.5 6.72876 21.5 10.5 21.5H13.5C17.2712 21.5 19.1569 21.5 20.3284 20.3284C21.5 19.1569 21.5 17.2712 21.5 13.5V7.5"
-                stroke="currentColor"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="1.3"
-              ></path>
-              <path
-                d="M3.86909 5.31461L2.5 7.5H21.5L20.2478 5.41303C19.3941 3.99021 18.9673 3.2788 18.2795 2.8894C17.5918 2.5 16.7621 2.5 15.1029 2.5H8.95371C7.32998 2.5 6.51812 2.5 5.84013 2.8753C5.16215 3.2506 4.73113 3.93861 3.86909 5.31461Z"
-                stroke="currentColor"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="1.3"
-              ></path>
-              <path
-                d="M12 7.5V2.5"
-                stroke="currentColor"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="1.3"
-              ></path>
-              <path
-                d="M6 18H11M6 15H9"
-                stroke="currentColor"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="1.3"
-              ></path>
-            </svg>
-            <span className="hidden group-hover:block text-xs px-1.5 py-0.5 border border-border bg-surface rounded-sm absolute top-12 left-1/2 transform -translate-x-1/2 whitespace-nowrap shadow-sm">
-              {t.nav.contact}
-            </span>
-          </Link>
+
+            {navItems.map((item, i) => {
+              const Icon = item.icon;
+              const label = t.nav[item.key];
+              const isActive = activeIndex === i;
+
+              return (
+                <a
+                  key={item.id}
+                  href={`#${item.id}`}
+                  ref={(a) => {
+                    links.current[i] = a;
+                  }}
+                  onClick={(e) => handleNavClick(e, item.id, i)}
+                  onPointerEnter={(e) => {
+                    if (e.pointerType === "mouse") hover.current = i;
+                  }}
+                  onPointerDown={() => {
+                    hover.current = i;
+                  }}
+                  onPointerLeave={() => {
+                    hover.current = null;
+                  }}
+                  onPointerCancel={() => {
+                    hover.current = null;
+                  }}
+                  className={`relative z-10 inline-flex items-center gap-1.5 px-2.5 lg:px-3 py-1.5 text-xs lg:text-sm font-medium whitespace-nowrap rounded-full transition-colors duration-150 data-[covered]:text-white ${
+                    isActive
+                      ? "text-primary"
+                      : "text-secondary hover:text-primary"
+                  }`}
+                >
+                  <Icon size={15} strokeWidth={1.8} className="shrink-0" />
+                  <span>{label}</span>
+                </a>
+              );
+            })}
+          </div>
+
+          <div className="flex items-center justify-end gap-2 shrink-0">
+            <LanguageSwitcher />
+            <ThemeSwitcher />
+          </div>
         </div>
-        <div className="flex items-center justify-end gap-1.5 sm:gap-2">
-          <LanguageSwitcher />
-          <ColorPreferenceSwitcher />
-          <ThemeSwitcher />
-        </div>
+      </motion.nav>
+
+      {/* Mobile Floating Theme & Language Switcher (top-right on mobile) */}
+      <div className="md:hidden fixed top-3 right-3 z-40 flex items-center gap-1 px-2 py-1 rounded-full border border-border bg-surface/85 backdrop-blur-md shadow-md print:hidden">
+        <LanguageSwitcher />
+        <ThemeSwitcher />
       </div>
-    </motion.nav>
+    </>
   );
 }
 

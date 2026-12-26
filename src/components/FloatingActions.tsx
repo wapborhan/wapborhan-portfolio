@@ -51,7 +51,7 @@ export default function FloatingActions() {
   return (
     <>
       <div
-        className="fixed bottom-6 right-6 z-40 flex items-center gap-3 print:hidden select-none"
+        className="fixed bottom-24 md:bottom-6 right-4 md:right-6 z-40 flex items-center gap-3 print:hidden select-none"
         aria-label="Floating quick actions"
       >
         {/* Back to Top Button (Hidden on main home section, smoothly appears on scroll) */}

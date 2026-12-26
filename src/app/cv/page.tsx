@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import ThemeSwitcher from "@/components/ThemeSwitcher";
-import ColorPreferenceSwitcher from "@/components/ColorPreferenceSwitcher";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import { useLanguage } from "@/context/LanguageContext";
 import {
@@ -61,7 +60,6 @@ export default function CVPage() {
             <span>{t.cv.printSave}</span>
           </button>
           <LanguageSwitcher />
-          <ColorPreferenceSwitcher />
           <ThemeSwitcher />
         </div>
       </div>

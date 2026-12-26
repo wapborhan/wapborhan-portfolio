@@ -6,11 +6,13 @@ import WhyChooseMe from "@/components/sections/WhyChooseMe";
 import Footer from "@/components/sections/footer";
 import NavBar from "@/components/sections/NavBar";
 import Info from "@/components/sections/Info";
+import SymbioteNav from "@/components/sections/MobileNav";
 
 export default function Home() {
   return (
     <>
       <NavBar />
+      <SymbioteNav />
       <Info />
       <About />
       <WhatIDo />

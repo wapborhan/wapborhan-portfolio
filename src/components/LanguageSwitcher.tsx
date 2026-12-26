@@ -27,7 +27,15 @@ const languageOptions: LanguageOption[] = [
   },
 ];
 
-const LanguageSwitcher: React.FC = () => {
+interface SwitcherProps {
+  direction?: "down" | "up";
+  align?: "left" | "right";
+}
+
+const LanguageSwitcher: React.FC<SwitcherProps> = ({
+  direction = "down",
+  align = "right",
+}) => {
   const { language, setLanguage } = useLanguage();
   const [open, setOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
@@ -85,11 +93,13 @@ const LanguageSwitcher: React.FC = () => {
       <AnimatePresence>
         {open && (
           <motion.div
-            initial={{ opacity: 0, scale: 0.95, y: -4 }}
+            initial={{ opacity: 0, scale: 0.95, y: direction === "up" ? 4 : -4 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95, y: -4 }}
+            exit={{ opacity: 0, scale: 0.95, y: direction === "up" ? 4 : -4 }}
             transition={{ duration: 0.15, ease: "easeOut" }}
-            className="absolute right-0 mt-2 p-2 bg-surface border border-border rounded-xl shadow-xl z-50 min-w-[160px]"
+            className={`absolute p-2 bg-surface border border-border rounded-xl shadow-xl z-50 min-w-[160px] ${
+              direction === "up" ? "bottom-full mb-2" : "mt-2"
+            } ${align === "left" ? "left-0" : "right-0"}`}
           >
             <p className="text-[10px] font-semibold text-secondary uppercase tracking-wider px-2 py-1 mb-1 font-mono">
               {headerTitle}
