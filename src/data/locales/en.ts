@@ -16,6 +16,12 @@ export const en = {
     bio: "Passionate Frontend & MERN Stack Developer from Kushtia, Bangladesh, specializing in modern, responsive web applications with React.js, Next.js, and Tailwind CSS. Skilled across MongoDB, Express.js, Node.js, RESTful APIs, and authentication systems — turning creative ideas into clean, scalable digital solutions. 🚀",
     contactMe: "Contact me",
     goToCV: "Go to CV",
+    availableTitle: "Available for new work",
+    availableSubtitle: "Remote roles and selected freelance projects",
+    myTime: "My time",
+    yourTime: "Your Time",
+    replies: "Replies",
+    replyTime: "< 24h",
   },
   about: {
     sectionTitle: "About Me",

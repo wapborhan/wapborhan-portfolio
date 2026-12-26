@@ -18,6 +18,12 @@ export const hi: TranslationSchema = {
     bio: "कुष्टिया, बांग्लादेश से एक उत्साही फ्रंटएंड और MERN स्टैक डेवलपर। React.js, Next.js और Tailwind CSS के साथ आधुनिक, रेस्पॉन्सिव और यूज़र-फ्रेंडली वेब एप्लिकेशन बनाने में विशेषज्ञ। MongoDB, Express.js, Node.js, RESTful APIs और ऑथेंटिकेशन सिस्टम में भी अनुभवी — रचनात्मक विचारों को स्केलेबल डिजिटल समाधानों में बदलने के लिए समर्पित। 🚀",
     contactMe: "संपर्क करें",
     goToCV: "सीवी देखें",
+    availableTitle: "नए काम के लिए उपलब्ध",
+    availableSubtitle: "रिमोट भूमिकाएं और चुनिंदा फ्रीलांस प्रोजेक्ट्स",
+    myTime: "मेरा समय",
+    yourTime: "आपका समय",
+    replies: "जवाब",
+    replyTime: "< 24h",
   },
   about: {
     sectionTitle: "मेरे बारे में",

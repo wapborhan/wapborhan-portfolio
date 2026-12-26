@@ -1,17 +1,46 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { iconsData } from "@/data/iconsData";
 import Link from "next/link";
 import SingleBlockSection from "../block/SingleBlockSection";
 import { useLanguage } from "@/context/LanguageContext";
 import { motion } from "framer-motion";
-import { ArrowUpRight, FileUser } from "lucide-react";
+import { ArrowUpRight, Clock, FileUser, Zap } from "lucide-react";
 
 type Props = {};
 const PHONE_NUMBER = "8801620557840";
 
+function formatTime(date: Date, timeZone?: string) {
+  return new Intl.DateTimeFormat("en-US", {
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: true,
+    ...(timeZone ? { timeZone } : {}),
+  })
+    .format(date)
+    .toLowerCase();
+}
+
 function Info({}: Props) {
   const { t, language } = useLanguage();
+  const [times, setTimes] = useState<{ my: string; yours: string } | null>(
+    null,
+  );
+
+  useEffect(() => {
+    const updateTimes = () => {
+      const now = new Date();
+      setTimes({
+        my: formatTime(now, "Asia/Dhaka"),
+        yours: formatTime(now),
+      });
+    };
+
+    updateTimes();
+    const interval = setInterval(updateTimes, 15000);
+    return () => clearInterval(interval);
+  }, []);
 
   return (
     <div id="home">
@@ -24,7 +53,7 @@ function Info({}: Props) {
             transition={{ duration: 0.5, ease: "easeOut" }}
             className="w-auto border-y border-border lg:my-10 my-4 lg:px-10 px-4"
           >
-            <div className="w-auto h-[calc(100%+5rem)] border-x border-border lg:-mt-10 -mt-4 lg:-mb-10 -mb-4 lg:py-10 py-4 md:w-60! md:-mr-10">
+            <div className="w-auto h-[calc(100%+5rem)] border-x border-border lg:-mt-10 -mt-4 lg:-mb-10 -mb-4 lg:py-10 py-4 md:w-80! md:-mr-10">
               <div className="w-full aspect-square overflow-hidden relative group bg-surface/80">
                 <img
                   alt="WB"
@@ -151,6 +180,58 @@ function Info({}: Props) {
                 <p className="w-full leading-7 mt-6 text-justify text-secondary">
                   {t.info.bio}
                 </p>
+
+                {/* Availability & Live Time Widget */}
+                <div className="mt-6 pt-5 border-t border-border/70">
+                  <div className="p-3.5 md:p-4 rounded-xl border border-border/80 bg-muted/40 space-y-3">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
+                      <div className="inline-flex items-center gap-2">
+                        <span className="relative flex size-2.5 shrink-0">
+                          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                          <span className="relative inline-flex rounded-full size-2.5 bg-emerald-500" />
+                        </span>
+                        <span className="text-xs md:text-sm font-semibold text-foreground">
+                          {t.info.availableTitle}
+                        </span>
+                      </div>
+                      <span className="text-[11px] md:text-xs text-secondary">
+                        {t.info.availableSubtitle}
+                      </span>
+                    </div>
+
+                    <div className="grid grid-cols-3 gap-2 pt-2.5 border-t border-border/60">
+                      <div className="space-y-0.5">
+                        <span className="text-[10px] uppercase tracking-wider text-secondary/80 flex items-center gap-1">
+                          <Clock size={11} className="text-primary shrink-0" />
+                          <span>{t.info.myTime}</span>
+                        </span>
+                        <p className="font-mono text-xs md:text-sm font-semibold text-foreground">
+                          {times ? times.my : "--:--"}
+                        </p>
+                      </div>
+
+                      <div className="space-y-0.5 border-x border-border/60 px-2.5">
+                        <span className="text-[10px] uppercase tracking-wider text-secondary/80 flex items-center gap-1">
+                          <Clock size={11} className="text-primary shrink-0" />
+                          <span>{t.info.yourTime}</span>
+                        </span>
+                        <p className="font-mono text-xs md:text-sm font-semibold text-foreground">
+                          {times ? times.yours : "--:--"}
+                        </p>
+                      </div>
+
+                      <div className="space-y-0.5 pl-1">
+                        <span className="text-[10px] uppercase tracking-wider text-secondary/80 flex items-center gap-1">
+                          <Zap size={11} className="text-primary shrink-0" />
+                          <span>{t.info.replies}</span>
+                        </span>
+                        <p className="font-mono text-xs md:text-sm font-semibold text-primary">
+                          {t.info.replyTime}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </motion.div>

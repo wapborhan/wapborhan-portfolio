@@ -18,6 +18,12 @@ export const bn: TranslationSchema = {
     bio: "বাংলাদেশের কুষ্টিয়া থেকে একজন প্রযুক্তিপ্রেমী ফ্রন্টএন্ড ও MERN Stack ডেভেলপার। React.js, Next.js এবং Tailwind CSS ব্যবহার করে আধুনিক, রেসপনসিভ ও ব্যবহারবান্ধব ওয়েব অ্যাপ্লিকেশন তৈরিতে দক্ষ। পাশাপাশি MongoDB, Express.js, Node.js, RESTful API এবং Authentication System-এর মাধ্যমে সৃজনশীল চিন্তাকে কার্যকর ডিজিটাল সমাধানে রূপ দিতে কাজ করি। 🚀",
     contactMe: "যোগাযোগ করুন",
     goToCV: "সিভি দেখুন",
+    availableTitle: "নতুন কাজের জন্য উন্মুক্ত",
+    availableSubtitle: "রিমোট চাকরি ও নির্বাচিত ফ্রিল্যান্স প্রজেক্ট",
+    myTime: "আমার সময়",
+    yourTime: "আপনার সময়",
+    replies: "উত্তর",
+    replyTime: "< 24h",
   },
   about: {
     sectionTitle: "আমার সম্পর্কে",

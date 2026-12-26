@@ -18,6 +18,12 @@ export const ar: TranslationSchema = {
     bio: "مطور واجهات أمامية و MERN Stack شغوف من كوشتيا، بنغلاديش، متخصص في بناء تطبيقات ويب حديثة ومتجاوبة باستخدام React.js و Next.js و Tailwind CSS. متمرس في MongoDB و Express.js و Node.js وواجهات RESTful APIs وأنظمة المصادقة — لتحويل الأفكار الإبداعية إلى حلول رقمية متكاملة. 🚀",
     contactMe: "تواصل معي",
     goToCV: "عرض السيرة الذاتية",
+    availableTitle: "متاح لفرص عمل جديدة",
+    availableSubtitle: "العمل عن بُعد ومشاريع العمل الحر المختارة",
+    myTime: "وقتي",
+    yourTime: "وقتك",
+    replies: "الردود",
+    replyTime: "< 24h",
   },
   about: {
     sectionTitle: "نبذة عني",
