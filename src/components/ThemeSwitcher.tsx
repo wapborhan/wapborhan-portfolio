@@ -8,8 +8,7 @@ import { motion, AnimatePresence } from "framer-motion";
 
 interface ThemeOption {
   id: ThemeMode;
-  labelEn: string;
-  labelBn: string;
+  labels: Record<"en" | "bn" | "hi" | "ar", string>;
   icon: React.ComponentType<{ size?: number; className?: string }>;
   accentColor: string;
 }
@@ -17,22 +16,19 @@ interface ThemeOption {
 const themeOptions: ThemeOption[] = [
   {
     id: "light",
-    labelEn: "Light",
-    labelBn: "লাইট",
+    labels: { en: "Light", bn: "লাইট", hi: "लाइट", ar: "فاتح" },
     icon: Sun,
     accentColor: "text-amber-500",
   },
   {
     id: "dark",
-    labelEn: "Dark",
-    labelBn: "ডার্ক",
+    labels: { en: "Dark", bn: "ডার্ক", hi: "डार्क", ar: "داكن" },
     icon: Moon,
     accentColor: "text-indigo-400",
   },
   {
     id: "system",
-    labelEn: "System",
-    labelBn: "সিস্টেম",
+    labels: { en: "System", bn: "সিস্টেম", hi: "सिस्टम", ar: "النظام" },
     icon: Monitor,
     accentColor: "text-secondary",
   },
@@ -108,9 +104,20 @@ const ThemeSwitcher: React.FC<ThemeSwitcherProps> = ({
     );
   };
 
-  const themeHeaderTitle = language === "bn" ? "থিম মোড" : "Theme";
-  const colorHeaderTitle =
-    language === "bn" ? "কালার প্রিফারেন্স" : "Color Preference";
+  const themeHeaderTitles = {
+    en: "Theme",
+    bn: "থিম মোড",
+    hi: "थीम मोड",
+    ar: "المظهر",
+  };
+  const colorHeaderTitles = {
+    en: "Color Preference",
+    bn: "কালার প্রিফারেন্স",
+    hi: "रंग प्राथमिकता",
+    ar: "تفضيل اللون",
+  };
+  const themeHeaderTitle = themeHeaderTitles[language];
+  const colorHeaderTitle = colorHeaderTitles[language];
 
   return (
     <div className="relative inline-block select-none" ref={dropdownRef}>
@@ -149,7 +156,7 @@ const ThemeSwitcher: React.FC<ThemeSwitcherProps> = ({
               {themeOptions.map((opt) => {
                 const Icon = opt.icon;
                 const isSelected = themeMode === opt.id;
-                const label = language === "bn" ? opt.labelBn : opt.labelEn;
+                const label = opt.labels[language];
 
                 return (
                   <button

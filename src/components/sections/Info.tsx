@@ -8,6 +8,7 @@ import { motion } from "framer-motion";
 import { ArrowUpRight, FileUser } from "lucide-react";
 
 type Props = {};
+const PHONE_NUMBER = "8801620557840";
 
 function Info({}: Props) {
   const { t, language } = useLanguage();
@@ -86,7 +87,7 @@ function Info({}: Props) {
                 >
                   <a
                     className="w-full p-0.5 rounded-full bg-muted text-text border border-border flex justify-between items-center group hover:text-primary hover:border-primary/30 transition-all duration-300"
-                    href="mailto:borhaninfos@gmail.com"
+                    href={`https://wa.me/${PHONE_NUMBER}`}
                   >
                     <p className="text-base sm:text-lg pl-3 font-rajdhani">
                       {t.info.contactMe}
@@ -121,6 +122,14 @@ function Info({}: Props) {
                         {language === "bn" ? (
                           <span className="font-semibold text-primary">
                             বোরহান উদ্দিন
+                          </span>
+                        ) : language === "hi" ? (
+                          <span className="font-semibold text-primary">
+                            बोरहान उद्दीन
+                          </span>
+                        ) : language === "ar" ? (
+                          <span className="font-semibold text-primary">
+                            برهان الدين
                           </span>
                         ) : (
                           <span className="tracking-wide">

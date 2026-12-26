@@ -22,19 +22,34 @@ type NavKey =
   | "projects"
   | "contact";
 
+// Visual order in mobile dock: 3 items left, Home in the middle, 3 items right
 const ITEMS: {
   id: string;
   key: NavKey;
   Icon: React.ComponentType<{ size?: number; strokeWidth?: number }>;
+  isCenter?: boolean;
 }[] = [
-  { id: "home", key: "home", Icon: Home },
   { id: "about", key: "about", Icon: User },
   { id: "what-i-do", key: "whatIDo", Icon: Briefcase },
   { id: "skills", key: "skills", Icon: Code2 },
+  { id: "home", key: "home", Icon: Home, isCenter: true },
   { id: "why-choose-me", key: "whyChooseMe", Icon: Award },
   { id: "projects", key: "projects", Icon: FolderKanban },
   { id: "contact", key: "contact", Icon: Mail },
 ];
+
+// Document vertical order for accurate scroll spy
+const PAGE_ORDER = [
+  "home",
+  "about",
+  "what-i-do",
+  "skills",
+  "why-choose-me",
+  "projects",
+  "contact",
+];
+
+const HOME_INDEX = ITEMS.findIndex((item) => item.id === "home");
 
 const H = 68; // bar height, same as the CSS
 const ARMS = 5; // tentacles
@@ -50,7 +65,7 @@ const step = (s: Spring, to: number, k: number, d: number, dt: number) => {
 
 export default function SymbioteNav() {
   const { t } = useLanguage();
-  const [active, setActive] = useState(0);
+  const [active, setActive] = useState(HOME_INDEX);
   const filterId = `goo-${useId().replace(/:/g, "")}`;
 
   const nav = useRef<HTMLElement>(null);
@@ -64,19 +79,24 @@ export default function SymbioteNav() {
     target.current = active;
   }, [active]);
 
-  // Scroll spy to sync active dock item with current section
+  // Scroll spy to sync active dock item with current section in page order
   useEffect(() => {
     const handleScroll = () => {
       const scrollPosition = window.scrollY + 140;
 
-      for (let i = ITEMS.length - 1; i >= 0; i--) {
-        const el = document.getElementById(ITEMS[i].id);
+      for (let i = PAGE_ORDER.length - 1; i >= 0; i--) {
+        const el = document.getElementById(PAGE_ORDER[i]);
         if (el && el.offsetTop <= scrollPosition) {
-          setActive(i);
+          const visualIndex = ITEMS.findIndex(
+            (item) => item.id === PAGE_ORDER[i]
+          );
+          if (visualIndex !== -1) {
+            setActive(visualIndex);
+          }
           return;
         }
       }
-      setActive(0);
+      setActive(HOME_INDEX);
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
@@ -155,11 +175,18 @@ export default function SymbioteNav() {
       step(reach, reaching ? 1 : 0, 120, 16, dt);
 
       const stretch = Math.min(Math.abs(head.x - tail.x) / 160, 1);
+      const isCenterTarget = target.current === HOME_INDEX;
+      const baseRx = isCenterTarget ? 33 : 29;
+      const baseRy = isCenterTarget ? 31 : 27;
+
       body.current?.setAttribute("cx", `${head.x}`);
-      body.current?.setAttribute("rx", `${31 - stretch * 9 + Math.sin(t * 3)}`);
+      body.current?.setAttribute(
+        "rx",
+        `${baseRx - stretch * 9 + Math.sin(t * 3)}`
+      );
       body.current?.setAttribute(
         "ry",
-        `${29 - stretch * 13 + Math.cos(t * 2.4)}`
+        `${baseRy - stretch * 12 + Math.cos(t * 2.4)}`
       );
 
       let n = 0;
@@ -280,7 +307,7 @@ export default function SymbioteNav() {
           </g>
         </svg>
 
-        {ITEMS.map(({ id, key, Icon }, i) => {
+        {ITEMS.map(({ id, key, Icon, isCenter }, i) => {
           const label = t.nav[key];
           return (
             <a
@@ -291,7 +318,11 @@ export default function SymbioteNav() {
               }}
               title={label}
               aria-current={i === active ? "page" : undefined}
-              className="symbiote-link relative z-10 flex flex-1 min-w-0 flex-col items-center justify-center gap-0.5 rounded-full px-0.5 text-[9.5px] sm:text-[10.5px] font-medium"
+              className={`symbiote-link relative z-10 flex flex-1 min-w-0 flex-col items-center justify-center gap-0.5 rounded-full px-0.5 ${
+                isCenter
+                  ? "text-[10.5px] sm:text-[11.5px] font-semibold"
+                  : "text-[9px] sm:text-[10px] font-medium"
+              }`}
               onPointerEnter={(e) => {
                 if (e.pointerType === "mouse") hover.current = i;
               }}
@@ -306,7 +337,10 @@ export default function SymbioteNav() {
               }}
               onClick={(e) => handleNavClick(e, id, i)}
             >
-              <Icon size={18} strokeWidth={1.8} />
+              <Icon
+                size={isCenter ? 23 : 17}
+                strokeWidth={isCenter ? 2 : 1.75}
+              />
               <span className="max-w-full truncate leading-none">{label}</span>
             </a>
           );

@@ -68,11 +68,13 @@ const WhatsAppChatModal: FC<WhatsAppChatModalProps> = ({
 
   const handleSendMessage = (e?: React.FormEvent) => {
     if (e) e.preventDefault();
-    const fallbackText =
-      language === "bn"
-        ? "হ্যালো বোরহান! আপনার পোর্টফোলিও থেকে যোগাযোগ করছি।"
-        : "Hi Borhan! Reaching out from your portfolio.";
-    const text = customMessage.trim() || fallbackText;
+    const fallbackMessages = {
+      en: "Hi Borhan! Reaching out from your portfolio.",
+      bn: "হ্যালো বোরহান! আপনার পোর্টফোলিও থেকে যোগাযোগ করছি।",
+      hi: "नमस्ते बोरहान! मैं आपके पोर्टफोलियो से संपर्क कर रहा हूँ।",
+      ar: "مرحباً برهان! أتواصل معك من خلال معرض أعمالك.",
+    };
+    const text = customMessage.trim() || fallbackMessages[language];
     openWhatsApp(text);
     setCustomMessage("");
   };

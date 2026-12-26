@@ -45,9 +45,15 @@ export const LanguageProvider: React.FC<LanguageProviderProps> = ({
   useEffect(() => {
     try {
       const stored = localStorage.getItem("portfolio-language") as Language;
-      if (stored === "en" || stored === "bn") {
+      if (
+        stored === "en" ||
+        stored === "bn" ||
+        stored === "hi" ||
+        stored === "ar"
+      ) {
         setLanguageState(stored);
         document.documentElement.lang = stored;
+        document.documentElement.dir = stored === "ar" ? "rtl" : "ltr";
       }
     } catch {
       // Ignore localStorage errors
@@ -60,13 +66,15 @@ export const LanguageProvider: React.FC<LanguageProviderProps> = ({
     try {
       localStorage.setItem("portfolio-language", lang);
       document.documentElement.lang = lang;
+      document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
     } catch {
       // Ignore
     }
   };
 
   const toggleLanguage = () => {
-    const nextLang: Language = language === "en" ? "bn" : "en";
+    const order: Language[] = ["en", "bn", "hi", "ar"];
+    const nextLang = order[(order.indexOf(language) + 1) % order.length];
     setLanguage(nextLang);
   };
 

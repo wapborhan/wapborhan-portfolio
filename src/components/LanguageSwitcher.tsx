@@ -25,7 +25,26 @@ const languageOptions: LanguageOption[] = [
     nativeLabel: "বাংলা",
     badge: "বাং",
   },
+  {
+    id: "hi",
+    label: "Hindi",
+    nativeLabel: "हिन्दी",
+    badge: "हिं",
+  },
+  {
+    id: "ar",
+    label: "Arabic",
+    nativeLabel: "العربية",
+    badge: "ع",
+  },
 ];
+
+const HEADER_TITLES: Record<Language, string> = {
+  en: "Language",
+  bn: "ভাষা নির্বাচন",
+  hi: "भाषा चुनें",
+  ar: "اختيار اللغة",
+};
 
 interface SwitcherProps {
   direction?: "down" | "up";
@@ -68,7 +87,9 @@ const LanguageSwitcher: React.FC<SwitcherProps> = ({
     return <span className="inline-block w-8 h-8" />;
   }
 
-  const headerTitle = language === "bn" ? "ভাষা নির্বাচন" : "Language";
+  const currentOption =
+    languageOptions.find((opt) => opt.id === language) ?? languageOptions[0];
+  const headerTitle = HEADER_TITLES[language] ?? "Language";
 
   return (
     <div className="relative inline-block select-none" ref={dropdownRef}>
@@ -86,7 +107,7 @@ const LanguageSwitcher: React.FC<SwitcherProps> = ({
 
         {/* Current language mini badge */}
         <span className="absolute -bottom-0.5 -right-0.5 text-[9px] font-mono font-bold px-1 rounded-sm bg-muted border border-border text-primary scale-90">
-          {language === "en" ? "EN" : "বাং"}
+          {currentOption.badge}
         </span>
       </button>
 
